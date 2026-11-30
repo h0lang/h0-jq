@@ -1,0 +1,22 @@
+# Zero-DOM 64-bit SWAR On-Demand JSON Query & Stream Engine (Pure H0).
+# Requires >+135j (std/io, std/bytes, std/num, std/json).
+#   jq_ws(json, pos)               -> next non-whitespace byte offset
+#   jq_skip_str(json, pos)         -> offset right after closing quote (8-byte SWAR scan), or Max
+#   jq_skip_val(json, pos)         -> offset right after complete JSON value (O(1) memory), or Max
+#   jq_key_eq(json, ks, ke, key)   -> 1 if JSON string literal json[ks:ke] equals key bytes, else 0
+#   jq_parse_filter(filt, steps)   -> step count (24B/step: kind, a1, a2) or Max on syntax error
+
+2jq_ws'a W<bZa( cBab ?OOOEc32Ec9Ec10Ec13	1	1 +b1 ' ) b
+
+# 64-bit SWAR string skipper: scans 8 bytes per iteration for '"' (0x22) or '\' (0x5c).
+2jq_skip_str'a ?O>bZaDBab34.수 +b1 W<bZa( ?G-Zab8( c\B8ab d^c2459565876494606882 e^c6655295901103053916 ?!&|&-d72340172838076673~d&-e72340172838076673~e	9259542123273814144( +b8 ` ) ) cBab ?Ec34.+b1 ?Ec92( +b2 ?GbZa.수 ` ) +b1 ) 수
+
+# Iterative O(1)-memory JSON value skipper (strings, objects, arrays, numbers, literals).
+2jq_skip_val'a b:jq_ws	ab ?GbZa.수 cBab ?Ec34.:jq_skip_str	ab ?OEc123Ec91( d1 +b1 W<bZa( eBab ?Ee34( b:jq_skip_str	ab ?Eb수.수 ` ) ?OEe123Ee91( +d1 +b1 ` ) ?OEe125Ee93( -d1 +b1 ?!d.b ` ) +b1 ) .수 ) W<bZa( dBab ?OOOOOOEd32Ed9Ed10Ed13Ed44Ed93Ed125' +b1 ) b
+
+# Compare JSON string literal a[b:c] (including quotes) against unquoted key bytes d.
+4jq_key_eq'ad ?O<c+b2>cZa.0 e+b1 f-c1 g-fe h0 i0 W<ig( ?EBa+ei92( h1 ' ) +i1 ) ?!h( ?DgZd.0 .:pb	Vaefd ) jM512 k:j1	Vabcj ?Ek수.0 :pb	Vj0kd
+
+# Parse jq filter string a into steps buffer b (up to 32 steps, 24 bytes each: kind, a1, a2).
+# Kinds: 1=.key (a1=off,a2=len), 2=[N] (a1=N), 3=[] iterate, 4=length, 5=keys
+2jq_parse_filter'a"b c0 d0 W<cZa( eBac ?OOOOEe32Ee9Ee10Ee13Ee124( +c1 ` ) ?Ee46( +c1 ?GcZa` fBac ?Ef91` ?OOOOEf32Ef9Ef10Ef13Ef124` gc W<cZa( hBac ?OOOOOOEh46Eh91Eh32Eh9Eh10Eh13Eh124' +c1 ) ?OEd32Ecg.수 \Q8b*d24	1 \Q8b+*d24	8g \Q8b+*d24	16-cg +d1 ` ) ?Ee91( +c1 ?GcZa.수 ?EBac93( +c1 ?Gd32.수 \Q8b*d24	3 \Q8b+*d24	8	0 \Q8b+*d24	16	0 +d1 ` ) gc W<cZa( hBac ?Eh93' +c1 ) ?O>cZaEcg.수 iM1 j재Vagci ?Bi0.수 +c1 ?Gd32.수 \Q8b*d24	2 \Q8b+*d24	8j \Q8b+*d24	16	0 +d1 ` ) gc W<cZa( hBac ?OOOOOOEh46Eh91Eh32Eh9Eh10Eh13Eh124' +c1 ) ?:pb	Vagc\b"length"( ?Gd32.수 \Q8b*d24	4 \Q8b+*d24	8	0 \Q8b+*d24	16	0 +d1 ` ) ?:pb	Vagc\b"keys"( ?Gd32.수 \Q8b*d24	5 \Q8b+*d24	8	0 \Q8b+*d24	16	0 +d1 ` ) .수 ) d

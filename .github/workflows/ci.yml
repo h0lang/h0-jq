@@ -1,0 +1,60 @@
+name: h0-jq CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  linux-x64:
+    name: Linux x64 (Build + Equivalence vs jq + Benchmark)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout H0 self-hosted compiler
+        uses: actions/checkout@v4
+        with:
+          repository: h0lang/h0
+          path: _h0
+      - name: Build static Linux x64 binary (zero external deps)
+        run: |
+          chmod +x _h0/h0 _h0/bootstrap/seed/h0-linux-x64
+          _h0/h0 build src/h0-jq.h0 -o h0-jq
+          ls -lh h0-jq
+      - name: Run byte-for-byte equivalence tests vs jq
+        run: bash tests/test-equiv.sh ./h0-jq jq
+      - name: Run benchmark smoke test
+        run: bash bench/run.sh ./h0-jq jq
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h0-jq-linux-x64
+          path: h0-jq
+
+  windows-x64:
+    name: Windows x64 (Build + Functional Tests)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout H0 self-hosted compiler
+        uses: actions/checkout@v4
+        with:
+          repository: h0lang/h0
+          path: _h0
+      - name: Build standalone Windows PE binary
+        shell: cmd
+        run: _h0\h0.cmd build src\h0-jq.h0 -o h0-jq.exe
+      - name: Verify native Windows execution
+        shell: pwsh
+        run: |
+          '{"meta":{"ver":"1.0"},"items":[{"id":1,"name":"alpha"},{"id":2,"name":"beta"}]}' | Set-Content -NoNewline sample.json
+          if ((.\h0-jq.exe -r .meta.ver sample.json).Trim() -ne "1.0") { throw "ver mismatch" }
+          if ((.\h0-jq.exe -r ".items[1].name" sample.json).Trim() -ne "beta") { throw "item mismatch" }
+          if ((.\h0-jq.exe ".items | length" sample.json).Trim() -ne "2") { throw "len mismatch" }
+          .\h0-jq.exe --validate sample.json
+          if ($LASTEXITCODE -ne 0) { throw "validate failed" }
+          Write-Host "Windows h0-jq.exe verification PASSED ($((Get-Item h0-jq.exe).Length) bytes)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h0-jq-windows-x64
+          path: h0-jq.exe
