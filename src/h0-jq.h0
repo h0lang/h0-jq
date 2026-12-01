@@ -7,11 +7,11 @@
 
 1-jq_err'a Y:ew	\b"h0-jq: " Y:ew	a 2
 
-4-jq_main'ab eM16 f0 ?O!ZbAEZb1EBb0	45	1	1 f:jq_read_stdin	e f:jq_read_file	be ?!f.:jq_err	\b"cannot read input\n" g\B8e0 h\B8e8 i\!g+h1 j:jq_run	iahcd Y:m1	g+h1 j
+4-jq_main'ab eM24 f0 ?O!ZbAEZb1EBb0	45	1	1 f:jq_read_stdin	e f:jq_read_file	be ?!f.:jq_err	\b"cannot read input\n" g\B8e0 h\B8e8 i\B8e16 j\!g+h1 k:jq_run	jahcd Y:m1	gi k
 
-1-jq_read_stdin"a b65536 c:m0	b ?!c.0 d0 W1( e\!+cd-bd f:들	e ?>f-bd( Y:m1	cb .0 ) ?Df-bd( g+df \Q8a0c \Q8a8g .1 ) ?Gb268435456( Y:m1	cb .0 ) gSb1 h:m0	g ?!h( Y:m1	cb .0 ) i\!cb j\!hb ]ji Y:m1	cb cg bg ) 0
+1-jq_read_stdin"a b65536 c:m0	b ?!c.0 d0 W1( e\!+cd-bd f:들	e ?>f-bd( Y:m1	cb .0 ) ?Df-bd( g+df \Q8a0c \Q8a8g \Q8a16b .1 ) ?Gb268435456( Y:m1	cb .0 ) gSb1 h:m0	g ?!h( Y:m1	cb .0 ) i\!cb j\!hb ]ji Y:m1	cb cg bg ) 0
 
-2-jq_read_file'a"b c:결	a0 ?Ec수.0 d:옮	c0	2 ?Ed수( Y:디	c .0 ) e:옮	c0	0 ?e( Y:디	c .0 ) f:m0	+d1 ?!f( Y:디	c .0 ) g0 W<gd( h-dg ?>h1048576 h1048576 i\!+fgh j:닷	ci ?O!j>jh( Y:디	c Y:m1	f+d1 .0 ) +gj ) Y:디	c \Q8b0f \Q8b8d 1
+2-jq_read_file'a"b c:결	a0 ?Ec수.0 d:옮	c0	2 ?OEd수>d268435456( Y:디	c .0 ) e:옮	c0	0 ?e( Y:디	c .0 ) f:m0	+d1 ?!f( Y:디	c .0 ) g0 W<gd( h-dg ?>h1048576 h1048576 i\!+fgh j:닷	ci ?O!j>jh( Y:디	c Y:m1	f+d1 .0 ) +gj ) Y:디	c \Q8b0f \Q8b8d \Q8b16+d1 1
 
 5-jq_run'b"a ?e( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" .0 ) ?AEZb1EBb0	46( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" Xah10 .:jq_write_all	Va0+h1 ) fM768 g:jq_parse_filter	bf ?Eg수.:jq_err	\b"invalid filter\n" ?!g( h:m0	65536 ?!h.2 i\!h65536 j:jV	aci1 Y:m1	h65536 ?Ej수.:jq_err	\b"invalid JSON\n" Xaj10 .:jq_write_all	Va0+j1 ) hM65536 iM16 \Q8i0	0 \Q8i8	0 j|Sg16Sd32 k:jq_eval	Va0c0bVf0*g24	jhi l:jq_flush	hi ?k.k l
 
