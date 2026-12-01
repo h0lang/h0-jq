@@ -13,7 +13,7 @@
 
 2-jq_read_file'a"b c:결	a0 ?Ec수.0 d:옮	c0	2 ?Ed수( Y:디	c .0 ) e:옮	c0	0 ?e( Y:디	c .0 ) f:m0	+d1 ?!f( Y:디	c .0 ) g0 W<gd( h-dg ?>h1048576 h1048576 i\!+fgh j:닷	ci ?O!j>jh( Y:디	c Y:m1	f+d1 .0 ) +gj ) Y:디	c \Q8b0f \Q8b8d 1
 
-5-jq_run'b"a ?e( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg0 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" .0 ) ?AEZb1EBb0	46( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" Xah10 .:jq_write_all	Va0+h1 ) fM768 g:jq_parse_filter	bf ?Eg수.:jq_err	\b"invalid filter\n" ?!g( h:m0	65536 ?!h.2 i\!h65536 j:jV	aci1 Y:m1	h65536 ?Ej수.:jq_err	\b"invalid JSON\n" Xaj10 .:jq_write_all	Va0+j1 ) hM65536 iM16 \Q8i0	0 \Q8i8	0 j|Sg16Sd32 k:jq_eval	Va0c0bVf0*g24	jhi l:jq_flush	hi ?k.k l
+5-jq_run'b"a ?e( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" .0 ) ?AEZb1EBb0	46( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" Xah10 .:jq_write_all	Va0+h1 ) fM768 g:jq_parse_filter	bf ?Eg수.:jq_err	\b"invalid filter\n" ?!g( h:m0	65536 ?!h.2 i\!h65536 j:jV	aci1 Y:m1	h65536 ?Ej수.:jq_err	\b"invalid JSON\n" Xaj10 .:jq_write_all	Va0+j1 ) hM65536 iM16 \Q8i0	0 \Q8i8	0 j|Sg16Sd32 k:jq_eval	Va0c0bVf0*g24	jhi l:jq_flush	hi ?k.k l
 
 1-jq_write_all'a b0 W<bZa( c-Zab ?>c1048576 c1048576 ?D:wr	Vab+bcc.1 +bc ) :fl
 
