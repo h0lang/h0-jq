@@ -57,6 +57,25 @@ check_eq "raw stream names" -r ".items[].name" "$tmp/sample.json"
 check_eq "join output -j" -j ".items[].id" "$tmp/sample.json"
 check_eq "array length" -c ".items | length" "$tmp/sample.json"
 check_eq "object length" -c ".meta | length" "$tmp/sample.json"
+printf '%s\n' '"한😀글"' > "$tmp/unicode-string.json"
+printf '%s\n' '"\uD55C\uD83D\uDE00\uAE00"' > "$tmp/escaped-unicode-string.json"
+printf '%s\n' '{"text":"é한😀e\u0301\u0000"}' > "$tmp/unicode-object.json"
+check_eq "unicode fast string length" -c 'length' "$tmp/unicode-string.json"
+check_eq "escaped unicode fast string length" -c 'length' "$tmp/escaped-unicode-string.json"
+check_eq "unicode nested fast length" -c '.text | length' "$tmp/unicode-object.json"
+check_eq "unicode full engine length and byte length" -c '[length, utf8bytelength]' "$tmp/unicode-string.json"
+{
+  printf '"'
+  for ((unicode_i=0; unicode_i<11000; unicode_i++)); do printf '한😀'; done
+  printf '"\n'
+} > "$tmp/long-unicode-string.json"
+check_eq "long unicode fast string length" -c 'length' "$tmp/long-unicode-string.json"
+{
+  printf '"한😀'
+  head -c 12582912 /dev/zero | tr '\000' x
+  printf '"\n'
+} > "$tmp/large-string.json"
+check_eq "large string length beyond stack size" -c 'length' "$tmp/large-string.json"
 check_eq "missing key" -c ".meta.missing" "$tmp/sample.json"
 check_eq "oob index" -c ".items[99]" "$tmp/sample.json"
 
