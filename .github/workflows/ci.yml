@@ -1,6 +1,9 @@
 name: h0-jq CI
 
 on:
+  workflow_dispatch:
+  pull_request_review:
+    types: [submitted]
   push:
     branches: [main]
     tags: ["v*"]
@@ -73,6 +76,8 @@ jobs:
           .\h0-jq.exe --validate sample.json
           if ($LASTEXITCODE -ne 0) { throw "validate failed" }
           Write-Host "Windows h0-jq.exe verification PASSED ($((Get-Item h0-jq.exe).Length) bytes)"
+          python -B tests/test-stdin.py ./h0-jq.exe
+          if ($LASTEXITCODE -ne 0) { throw "stdin regression failed" }
       - uses: actions/upload-artifact@v4
         with:
           name: h0-jq-windows-x64
