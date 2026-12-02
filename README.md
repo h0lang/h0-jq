@@ -51,14 +51,14 @@ git clone https://github.com/h0lang/h0-jq.git
 cd h0-jq
 
 # Linux x64 (340 KB static PIE ELF64)
-../h0/h0 build src/h0-jq.h0 \
-  --with src/jq-val.h0 --with src/jq-parse.h0 --with src/jq-eval.h0 \
-  --with src/jq-builtins.h0 --with src/jq-regex.h0 -o h0-jq
+../h0/h0 build "$PWD/src/h0-jq.h0" \
+  --with "$PWD/src/jq-val.h0" --with "$PWD/src/jq-parse.h0" --with "$PWD/src/jq-eval.h0" \
+  --with "$PWD/src/jq-builtins.h0" --with "$PWD/src/jq-regex.h0" -o h0-jq
 
 # Windows x64 (337 KB hardened PE64)
-..\h0\h0.cmd build src\h0-jq.h0 ^
-  --with src\jq-val.h0 --with src\jq-parse.h0 --with src\jq-eval.h0 ^
-  --with src\jq-builtins.h0 --with src\jq-regex.h0 -o h0-jq.exe
+..\h0\h0.cmd build "%CD%\src\h0-jq.h0" ^
+  --with "%CD%\src\jq-val.h0" --with "%CD%\src\jq-parse.h0" --with "%CD%\src\jq-eval.h0" ^
+  --with "%CD%\src\jq-builtins.h0" --with "%CD%\src\jq-regex.h0" -o h0-jq.exe
 ```
 
 ## Verify & Benchmark Yourself
