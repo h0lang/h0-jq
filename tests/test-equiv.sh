@@ -149,6 +149,7 @@ if [ "$(printf '{"a":{"b":42}}' | "$H0_JQ" -c '.a.b')" != "42" ]; then
   echo "FAIL [stdin pipe]" >&2; exit 1
 fi
 echo "  [PASS] stdin pipe"
+python3 "$(dirname "$0")/test-stdin.py" "$H0_JQ"
 
 # Raw slurp reads stdin once, including when it appears between file inputs.
 raw_stdin=$(cat "$tmp/lines.txt" | "$H0_JQ" -Rsc '.')
