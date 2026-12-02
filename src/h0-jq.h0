@@ -52,7 +52,7 @@
 # ==============================================================================
 # Low-level I/O + Tier-1 Zero-DOM 64-bit SWAR Engine (Preserved 100%)
 # ==============================================================================
-1-jq_read_stdin"a b65536 c:m0	b ?!c.0 d0 W1( e\!+cd-bd f:들	e ?>f-bd( Y:m1	cb .0 ) ?Df-bd( g+df \Q8a0c \Q8a8g \Q8a16b .1 ) ?Gb268435456( Y:m1	cb .0 ) gSb1 h:m0	g ?!h( Y:m1	cb .0 ) i\!cb j\!hb ]ji Y:m1	cb cg bg ) 0
+1-jq_read_stdin"a b65536 c:m0	b ?!c.0 d0 W1( e\!+cd-bd f:들	e ?>f-bd( Y:m1	cb .0 ) ?!f( \Q8a0c \Q8a8d \Q8a16b .1 ) +df ?<db` ?Gb268435456( Y:m1	cb .0 ) gSb1 h:m0	g ?!h( Y:m1	cb .0 ) i\!cd j\!hd ]ji Y:m1	cb ch bg ) 0
 
 2-jq_read_file'a"b c:결	a0 ?Ec수.0 d:옮	c0	2 ?OEd수>d268435456( Y:디	c .0 ) e:옮	c0	0 ?e( Y:디	c .0 ) f:m0	+d1 ?!f( Y:디	c .0 ) g0 W<gd( h-dg ?>h1048576 h1048576 i\!+fgh j:닷	ci ?O!j>jh( Y:디	c Y:m1	f+d1 .0 ) +gj ) Y:디	c \Q8b0f \Q8b8d \Q8b16+d1 1
 
