@@ -1,18 +1,41 @@
 # h0-jq
 
-**A 340 KB zero-dependency full `jq` engine + zero-DOM 64-bit SWAR fast path written in pure [H0](https://github.com/h0lang/h0) — 6.7× smaller than `jq 1.7.1`, zero LLVM/GCC/libc/Oniguruma, and up to 6.0× faster on SWAR workloads.**
+A standalone JSON processor written in [H0](https://github.com/h0lang/h0).
 
 [![h0-jq CI](https://github.com/h0lang/h0-jq/actions/workflows/ci.yml/badge.svg)](https://github.com/h0lang/h0-jq/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/h0lang/h0-jq?label=release)](https://github.com/h0lang/h0-jq/releases/latest)
 [![Built with H0](https://img.shields.io/badge/built%20with-H0%20Tape-ff4e7f)](https://h0lang.com)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
+## Run a released binary
+
+Download the v0.2.0 executable for your system. Run the executable directly after downloading it. This example reads a CI job summary from stdin and prints the names of failed jobs.
+
+### Linux x64
+
+```sh
+curl -fL https://github.com/h0lang/h0-jq/releases/download/v0.2.0/h0-jq-linux-x64 -o h0-jq-linux-x64
+chmod +x h0-jq-linux-x64
+printf '%s\n' '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_code":1}]}' |
+  ./h0-jq-linux-x64 -r '.jobs[] | select(.exit_code != 0) | .name'
+```
+
+### Windows x64 (PowerShell)
+
+```powershell
+curl.exe -fL https://github.com/h0lang/h0-jq/releases/download/v0.2.0/h0-jq-windows-x64.exe -o h0-jq-windows-x64.exe
+'{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_code":1}]}' |
+    .\h0-jq-windows-x64.exe -r '.jobs[] | select(.exit_code != 0) | .name'
+```
+
+Both commands print `tests`. The [v0.2.0 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.0) includes a `SHA256SUMS.txt` file for verifying both downloads.
+
+## Engine and benchmarks
+
 `h0-jq v0.2.0` combines a **two-tier hybrid architecture** in a single **340 KB static Linux PIE** (or **337 KB hardened Windows PE64**) executable with zero external dependencies:
 
 1. **Tier-1 Zero-DOM 64-bit SWAR Fast Path:** In-place 64-bit SWAR scanner for `--validate`, `-c .`, and simple read-only path queries — up to **6.0× faster than `jq 1.7.1`** at **6.89 MB peak RSS** on a 6.81 MiB JSON file.
 2. **Tier-2 Full `jq` Language Engine:** Demand-paged 64 MiB value arena, full recursive-descent `jq` AST parser, multi-output streaming evaluator, lexical closures & recursive `def`, path/update engine, 75+ standard builtins, 9 formatters (`@text`..`@base64d`), and a pure-H0 regex engine (no Oniguruma!) — verified against **`jq 1.7.1` across 73 byte-for-byte equivalence tests**.
-
-> Prebuilt Linux x64 Static PIE and Windows x64 High-Entropy ASLR binaries are attached to [GitHub Releases](https://github.com/h0lang/h0-jq/releases/latest).
 
 ---
 
