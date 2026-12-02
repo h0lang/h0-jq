@@ -101,7 +101,7 @@ bash tests/test-equiv.sh ./h0-jq jq
 bash bench/run.sh ./h0-jq jq
 ```
 
-Before opening a pull request, use the compiler revision pinned in [CI](.github/workflows/ci.yml) to reproduce the build. Linux CI runs the jq equivalence suite and benchmark smoke test. Windows CI builds and runs the native functional checks. The [merge snapshot workflow](.github/workflows/ai-snapshot-ci.yml) runs these checks against the exact proposed merge commit.
+Before opening a pull request, use the compiler revision pinned in [CI](.github/workflows/ci.yml) to reproduce the build. Manual workflow runs provide diagnostic results; a protected merge also needs PR-associated required checks and the exact merge snapshot validation. Linux CI runs the jq equivalence suite and benchmark smoke test. Windows CI builds and runs the native functional checks. The [merge snapshot workflow](.github/workflows/ai-snapshot-ci.yml) runs these checks against the exact proposed merge commit.
 
 ## License
 
