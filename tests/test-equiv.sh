@@ -70,6 +70,12 @@ check_eq "unicode full engine length and byte length" -c '[length, utf8bytelengt
   printf '"\n'
 } > "$tmp/long-unicode-string.json"
 check_eq "long unicode fast string length" -c 'length' "$tmp/long-unicode-string.json"
+{
+  printf '"한😀'
+  head -c 12582912 /dev/zero | tr '\000' x
+  printf '"\n'
+} > "$tmp/large-string.json"
+check_eq "large string length beyond stack size" -c 'length' "$tmp/large-string.json"
 check_eq "missing key" -c ".meta.missing" "$tmp/sample.json"
 check_eq "oob index" -c ".items[99]" "$tmp/sample.json"
 
