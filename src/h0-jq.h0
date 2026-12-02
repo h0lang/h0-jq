@@ -1,34 +1,71 @@
 >+1345gjq
-# h0-jq: Zero-Dependency, Zero-DOM 64-bit SWAR JSON Query, Minifier & Validator (Pure H0)
-# Usage: h0-jq [-c] [-r] [--validate] [FILTER] [FILE]
-# Filters: . | .key | .a.b[0].c | .items[].id | .items | length | keys
+# h0-jq v0.2.0: Zero-Dependency Full jq Engine + Zero-DOM 64-bit SWAR Fast Path (Pure H0)
+# Build: h0 build src/h0-jq.h0 --with src/jq-val.h0 --with src/jq-parse.h0 --with src/jq-eval.h0 --with src/jq-builtins.h0 --with src/jq-regex.h0 -o h0-jq
+# Usage: h0-jq [OPTIONS] [FILTER] [FILE...]
+# Flags: -c -r -j -n -s -R -S -e -f FILE --indent N --tab --arg k v --argjson k j --slurpfile k f --rawfile k f --validate -V -h
 
-0 aM1024 b0 cM4096 d0 e0 f0 g1 hM4096 W1( i:a4	gh ?Ei-수	1' ?Ei수.:jq_err	\b"argument too long\n" ?:pb	Vh0i\b"-c"( +g1 ` ) ?:pb	Vh0i\b"-r"( e1 +g1 ` ) ?O:pb	Vh0i\b"--validate":pb	Vh0i\b"-v"( f1 +g1 ` ) ?A!f!b( ?>iZa.:jq_err	\b"filter too long\n" @i( XajBhj ) bi +g1 ` ) ?!d( ?>iZc.:jq_err	\b"path too long\n" @i( XcjBhj ) di +g1 ` ) .:jq_err	\b"too many arguments\n" ) ?!b( Xa0	46 b1 ) :jq_main	Va0bVc0def
+0 aM128 b:jv_init	a ?!b.:jq_err	\b"out of memory\n" c:jq_cli	a Y:jv_free	a c
 
 1-jq_err'a Y:ew	\b"h0-jq: " Y:ew	a 2
+2-jq_err_code'a Y:ew	\b"h0-jq: " Y:ew	a b
+2-jq_eq'ab ?DZaZb.0 :pb	ab
 
-4-jq_main'ab eM24 f0 ?O!ZbAEZb1EBb0	45	1	1 f:jq_read_stdin	e f:jq_read_file	be ?!f.:jq_err	\b"cannot read input\n" g\B8e0 h\B8e8 i\B8e16 j\!g+h1 k:jq_run	jahcd Y:m1	gi k
+# Parse CLI flags, bindings, filter, and file list; execute Tier-1 SWAR or Tier-2 Full Engine
+1-jq_cli"a b:m0	65536 ?!b.2 c\!b65536 d0 e:jv_list_new	a8 f:jv_list_new	a8 g:jv_list_new	a8 h1 i0 j0 k0 lM4096 W1( m:a4	hl ?Em-수	1' ?Em수( Y:m1	b65536 .:jq_err	\b"argument too long\n" ) ?A!jAGm2AEBl0	45DBl1	45( ?:jq_eq	Vl0m\b"-f"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing -f file\n" ) oM24 p:jq_read_file	Vl0no ?!p( Y:m1	b65536 .:jq_err	\b"cannot read filter file\n" ) q\B8o0 r\B8o8 s\B8o16 ?>r65536( Y:m1	qs Y:m1	b65536 .:jq_err	\b"filter file too large\n" ) t\!qr @r( XcuBtu ) dr Y:m1	qs +h1 ` ) ?:jq_eq	Vl0m\b"-V"( Y:wr	\b"h0-jq 0.2.0\n" Y:fl Y:m1	b65536 .0 ) ?:jq_eq	Vl0m\b"-h"( Y:wr	\b"Usage: h0-jq [-crjnsRSe] [-f FILE] [--indent N|--tab] [--arg k v] [--argjson k j] [--validate] [FILTER] [FILE...]\n" Y:fl Y:m1	b65536 .0 ) ?:jq_eq	Vl0m\b"-v"( \Q8a48|\B8a48	512 +h1 ` ) n1 o1 W<nm( pBln ?Ep99( \Q8a48|\B8a48	1 +n1 ` ) ?Ep114( \Q8a48|\B8a48	2 +n1 ` ) ?Ep106( \Q8a48|\B8a48	6 +n1 ` ) ?Ep110( \Q8a48|\B8a48	32 +n1 ` ) ?Ep115( \Q8a48|\B8a48	64 +n1 ` ) ?Ep82( \Q8a48|\B8a48	128 +n1 ` ) ?Ep83( \Q8a48|\B8a48	8 +n1 ` ) ?Ep101( \Q8a48|\B8a48	16 +n1 ` ) o0 ' ) ?o( +h1 ` ) ) ?A!jAGm2AEBl0	45EBl1	45( ?Em2( j1 +h1 ` ) ?:jq_eq	Vl0m\b"--compact-output"( \Q8a48|\B8a48	1 +h1 ` ) ?:jq_eq	Vl0m\b"--raw-output"( \Q8a48|\B8a48	2 +h1 ` ) ?:jq_eq	Vl0m\b"--join-output"( \Q8a48|\B8a48	6 +h1 ` ) ?:jq_eq	Vl0m\b"--null-input"( \Q8a48|\B8a48	32 +h1 ` ) ?:jq_eq	Vl0m\b"--slurp"( \Q8a48|\B8a48	64 +h1 ` ) ?:jq_eq	Vl0m\b"--raw-input"( \Q8a48|\B8a48	128 +h1 ` ) ?:jq_eq	Vl0m\b"--sort-keys"( \Q8a48|\B8a48	8 +h1 ` ) ?:jq_eq	Vl0m\b"--exit-status"( \Q8a48|\B8a48	16 +h1 ` ) ?:jq_eq	Vl0m\b"--tab"( \Q8a48|\B8a48	256 +h1 ` ) ?:jq_eq	Vl0m\b"--validate"( \Q8a48|\B8a48	512 +h1 ` ) ?:jq_eq	Vl0m\b"--version"( Y:wr	\b"h0-jq 0.2.0\n" Y:fl Y:m1	b65536 .0 ) ?:jq_eq	Vl0m\b"--help"( Y:wr	\b"Usage: h0-jq [-crjnsRSe] [-f FILE] [--indent N|--tab] [--arg k v] [--argjson k j] [--validate] [FILTER] [FILE...]\n" Y:fl Y:m1	b65536 .0 ) ?:jq_eq	Vl0m\b"--indent"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing --indent value\n" ) oM1 p재Vl0no ?O>p8Bo0( Y:m1	b65536 .:jq_err	\b"invalid --indent\n" ) \Q8a48|&\B8a48~16711680Sp16 +h1 ` ) ?:jq_eq	Vl0m\b"--argjson"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing --argjson name\n" ) o:jv_str	aVl0n +h1 p:a4	hl ?OEp-수	1Ep수( Y:m1	b65536 .:jq_err	\b"missing --argjson value\n" ) qM8 r:jv_parse_doc	aVl0p0q ?!r( Y:m1	b65536 .:jq_err	\b"invalid --argjson JSON\n" ) Y:jv_list_push	afo Y:jv_list_push	afr +h1 ` ) ?:jq_eq	Vl0m\b"--arg"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing --arg name\n" ) o:jv_str	aVl0n +h1 p:a4	hl ?OEp-수	1Ep수( Y:m1	b65536 .:jq_err	\b"missing --arg value\n" ) q:jv_str	aVl0p Y:jv_list_push	afo Y:jv_list_push	afq +h1 ` ) ?:jq_eq	Vl0m\b"--rawfile"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing --rawfile name\n" ) o:jv_str	aVl0n +h1 p:a4	hl ?OEp-수	1Ep수( Y:m1	b65536 .:jq_err	\b"missing --rawfile path\n" ) qM24 r:jq_read_file	Vl0pq ?!r( Y:m1	b65536 .:jq_err	\b"cannot read --rawfile\n" ) s\B8q0 t\B8q8 u\B8q16 v\!st w:jv_str	av Y:m1	su Y:jv_list_push	afo Y:jv_list_push	afw +h1 ` ) ?:jq_eq	Vl0m\b"--slurpfile"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing --slurpfile name\n" ) o:jv_str	aVl0n +h1 p:a4	hl ?OEp-수	1Ep수( Y:m1	b65536 .:jq_err	\b"missing --slurpfile path\n" ) qM24 r:jq_read_file	Vl0pq ?!r( Y:m1	b65536 .:jq_err	\b"cannot read --slurpfile\n" ) s\B8q0 t\B8q8 u\B8q16 v\!st w:jq_slurp_bytes	av Y:m1	su Y:jv_list_push	afo Y:jv_list_push	afw +h1 ` ) ?:jq_eq	Vl0m\b"--from-file"( +h1 n:a4	hl ?OEn-수	1En수( Y:m1	b65536 .:jq_err	\b"missing --from-file\n" ) oM24 p:jq_read_file	Vl0no ?!p( Y:m1	b65536 .:jq_err	\b"cannot read filter file\n" ) q\B8o0 r\B8o8 s\B8o16 ?>r65536( Y:m1	qs Y:m1	b65536 .:jq_err	\b"filter file too large\n" ) t\!qr @r( XcuBtu ) dr Y:m1	qs +h1 ` ) Y:m1	b65536 .:jq_err	\b"unknown option\n" ) ?A!d!&\B8a48	512( ?>m65536( Y:m1	b65536 .:jq_err	\b"filter too long\n" ) @m( XcnBln ) dm +h1 ` ) n:jv_str	aVl0m Y:jv_list_push	aen +h1 ) ?!d( Xc0	46 d1 ) n:jq_dispatch	aVc0def Y:m1	b65536 n
 
+# Parse all whitespace-separated JSON values from byte view 'b into a JSON array Value
+2-jq_slurp_bytes'b"a c:jv_list_new	a8 dM8 e0 W1( f:jq_ws	be ?GfZb' g:jv_parse_doc	abed ?!g.0 Y:jv_list_push	acg e\B8d0 ) :jv_list_to_arr	ac
+
+# Dispatch between Tier-1 Zero-DOM SWAR fast path and Tier-2 Full jq Engine
+4-jq_dispatch'b"a e\B8a48 f:jv_list_len	ac g:jv_list_len	ad ?A!gA<f2!&e508( ?&e512( .:jq_run_fast	abcf ) ?&e1( hM768 i:jq_parse_filter	bh ?Di수( .:jq_run_fast	abcf ) ) ) :jq_run_full	abcd
+
+# Tier-1 Fast Path driver (preserves 6.0x faster / 6.89 MB RSS zero-DOM SWAR path)
+4-jq_run_fast'b"a e\B8a48 fM24 g0 ?d( h:jv_list_get	ac0 i\B8a0 j\!i\B8a16 k\B8j+h8 l\!+i+h16k ?O!ZlAEZl1EBl0	45( g:jq_read_stdin	f ) ?!O!ZlAEZl1EBl0	45( g:jq_read_file	lf ) ) ?!d( g:jq_read_stdin	f ) ?!g.:jq_err	\b"cannot read input\n" m\B8f0 n\B8f8 o\B8f16 p\!m+n1 q:jq_run_swar	pbn!!&e2!!&e512 Y:m1	mo q
+
+# Tier-2 Full jq Engine driver
+4-jq_run_full'b"a e:jv_list_len	ad eTe1 f0 W<fe( g:jv_list_get	adSf1 h:jv_list_get	ad+Sf1	1 Y:je_env_push	a1gh0 +f1 ) i:jp_parse	ab ?!i( Y:ew	\b"h0-jq: compile error: invalid filter\n" .3 ) j\B8a48 ?&j32( k:jv_list_new	a8 l:je_eval	ai8k ?l( Y:jq_print_err	a .5 ) Y:jq_emit_list	ak Y:jv_flush	a .:jq_exit_code	a ) k:jv_list_len	ac ?&j64( l:jv_list_new	a16 m:jq_collect_all	ackl ?m.2 n:jv_list_to_arr	al o0 ?&j128( o:jq_slurp_raw	ackn ) ?!&j128( on ) p:jv_list_new	a8 q:je_eval	aiop ?q( Y:jq_print_err	a .5 ) Y:jq_emit_list	ap Y:jv_flush	a .:jq_exit_code	a ) ?!k( l:jq_process_stdin	ai ?l.l Y:jv_flush	a .:jq_exit_code	a ) m0 W<mk( n:jv_list_get	acm o\B8a0 p\!o\B8a16 q\B8p+n8 r\!+o+n16q s0 ?O!ZrAEZr1EBr0	45( s:jq_process_stdin	ai ) ?!O!ZrAEZr1EBr0	45( s:jq_process_file	ari ) ?s.s +m1 ) Y:jv_flush	a :jq_exit_code	a
+
+# Emit all Values in list b
+2-jq_emit_list"a c:jv_list_len	ab d0 W<dc( e:jv_list_get	abd Y:jv_emit_top	ae +d1 ) 0
+
+# Print runtime error Value from ctx[40]
+1-jq_print_err"a b\B8a40 Y:ew	\b"h0-jq: error: " ?b( c:jb_tostring_val	ab d\B8a0 e\!d\B8a16 f\B8e+c8 Y:ew	Ve+c16+c+16f ) Y:ew	\b"\n" 0
+
+# Compute jq exit status (respecting -e flag: exit 4 if 0 outputs, exit 1 if last output is false/null)
+1-jq_exit_code"a b\B8a48 ?!&b16.0 c\B8a96 ?!c.4 d\B8a88 e:jv_truthy	ad ?!e.1 0
+
+# Process raw-input or multi-doc JSON stream from buffer 'b with AST node c
+3-jq_process_buf'b"a d\B8a48 ?&d128( e0 W<eZb( fe W<fZb( ?EBbf10' +f1 ) gf ?A>geEBb-g1	13 -g1 h:jv_str	aVbeg i:jv_list_new	a8 j:je_eval	achi ?j( Y:jq_print_err	a .5 ) Y:jq_emit_list	ai e+f1 ) .0 ) eM8 f0 W1( g:jq_ws	bf ?GgZb.0 h:jv_parse_doc	abge ?!h.:jq_err	\b"parse error: invalid JSON\n" f\B8e0 i:jv_list_new	a8 j:je_eval	achi ?j( Y:jq_print_err	a .5 ) Y:jq_emit_list	ai ) 0
+
+2-jq_process_stdin"a cM24 d:jq_read_stdin	c ?!d.:jq_err	\b"cannot read stdin\n" e\B8c0 f\B8c8 g\B8c16 h\!ef i:jq_process_buf	ahb Y:m1	eg i
+
+3-jq_process_file'b"a dM24 e:jq_read_file	bd ?!e.:jq_err	\b"cannot read file\n" f\B8d0 g\B8d8 h\B8d16 i\!fg j:jq_process_buf	aic Y:m1	fh j
+
+# Collect all JSON values across files/stdin into list d (for -s slurp)
+4-jq_collect_all"a e:jv_list_len	ab ?!e( fM24 g:jq_read_stdin	f ?!g.1 h\B8f0 i\B8f8 j\B8f16 k\!hi l:jq_collect_buf	akd Y:m1	hj .l ) f0 W<fe( g:jv_list_get	abf h\B8a0 i\!h\B8a16 j\B8i+g8 k\!+h+g16j lM24 m0 ?O!ZkAEZk1EBk0	45 m:jq_read_stdin	l ?!O!ZkAEZk1EBk0	45 m:jq_read_file	kl ?!m.1 n\B8l0 o\B8l8 p\B8l16 q\!no r:jq_collect_buf	aqd Y:m1	np ?r.1 +f1 ) 0
+
+3-jq_collect_buf'b"a d\B8a48 ?&d128.0 eM8 f0 W1( g:jq_ws	bf ?GgZb.0 h:jv_parse_doc	abge ?!h( Y:jq_err	\b"parse error: invalid JSON\n" .1 ) Y:jv_list_push	ach f\B8e0 ) 0
+
+# Slurp raw input (-Rs): concatenate all input files/stdin into a single string Value
+4-jq_slurp_raw"a e:jv_str	a\b"" f:jv_list_len	ab ?!f( gM24 h:jq_read_stdin	g ?!h.e i\B8g0 j\B8g8 k\B8g16 l\!ij m:jv_str	al Y:m1	ik .m ) g0 W<gf( h:jv_list_get	abg i\B8a0 j\!i\B8a16 k\B8j+h8 l\!+i+h16k mM24 n0 ?O!ZlAEZl1EBl0	45 n:jq_read_stdin	m ?!O!ZlAEZl1EBl0	45 n:jq_read_file	lm ?n( o\B8m0 p\B8m8 q\B8m16 r\!op s:jv_str	ar Y:m1	oq e:je_str_cat	aes ) +g1 ) e
+
+# ==============================================================================
+# Low-level I/O + Tier-1 Zero-DOM 64-bit SWAR Engine (Preserved 100%)
+# ==============================================================================
 1-jq_read_stdin"a b65536 c:m0	b ?!c.0 d0 W1( e\!+cd-bd f:들	e ?>f-bd( Y:m1	cb .0 ) ?Df-bd( g+df \Q8a0c \Q8a8g \Q8a16b .1 ) ?Gb268435456( Y:m1	cb .0 ) gSb1 h:m0	g ?!h( Y:m1	cb .0 ) i\!cb j\!hb ]ji Y:m1	cb cg bg ) 0
 
 2-jq_read_file'a"b c:결	a0 ?Ec수.0 d:옮	c0	2 ?OEd수>d268435456( Y:디	c .0 ) e:옮	c0	0 ?e( Y:디	c .0 ) f:m0	+d1 ?!f( Y:디	c .0 ) g0 W<gd( h-dg ?>h1048576 h1048576 i\!+fgh j:닷	ci ?O!j>jh( Y:디	c Y:m1	f+d1 .0 ) +gj ) Y:디	c \Q8b0f \Q8b8d \Q8b16+d1 1
 
-5-jq_run'b"a ?e( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" .0 ) ?AEZb1EBb0	46( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" Xah10 .:jq_write_all	Va0+h1 ) fM768 g:jq_parse_filter	bf ?Eg수.:jq_err	\b"invalid filter\n" ?!g( h:m0	65536 ?!h.2 i\!h65536 j:jV	aci1 Y:m1	h65536 ?Ej수.:jq_err	\b"invalid JSON\n" Xaj10 .:jq_write_all	Va0+j1 ) hM65536 iM16 \Q8i0	0 \Q8i8	0 j|Sg16Sd32 k:jq_eval	Va0c0bVf0*g24	jhi l:jq_flush	hi ?k.k l
+5-jq_run_swar'b"a ?e( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" .0 ) ?AEZb1EBb0	46( f:m0	65536 ?!f.2 g\!f65536 h:jV	acg1 Y:m1	f65536 ?Eh수.:jq_err	\b"invalid JSON\n" Xah10 .:jq_write_all	Va0+h1 ) fM768 g:jq_parse_filter	bf ?Eg수.:jq_err	\b"invalid filter\n" ?!g( h:m0	65536 ?!h.2 i\!h65536 j:jV	aci1 Y:m1	h65536 ?Ej수.:jq_err	\b"invalid JSON\n" Xaj10 .:jq_write_all	Va0+j1 ) hM65536 iM16 \Q8i0	0 \Q8i8	0 j|Sg16Sd32 k:jq_eval	Va0c0bVf0*g24	jhi l:jq_flush	hi ?k.k l
 
 1-jq_write_all'a b0 W<bZa( c-Zab ?>c1048576 c1048576 ?D:wr	Vab+bcc.1 +bc ) :fl
-
 2-jq_flush"ab c\B8b0 ?!c.:fl ?D:wr	Va0cc.1 \Q8b0	0 :fl
 3-jq_buf_put'c"ab d\B8b0 ?>+dZcZa( ?D:wr	Va0dd.1 d0 ) ?>ZcZa( \Q8b0	0 ?D:wr	cZc.1 .0 ) @Zc( Xa+deBce ) \Q8b0+dZc 0
 3-jq_buf_byte"ab d\B8b0 ?GdZa( ?D:wr	Va0dd.1 d0 ) Xadc \Q8b0+d1 0
 
-# Emit JSON value a[b:c] either raw (if d=1 and string) or compact JSON + newline into buffered stdout e/f.
 6-jq_emit'a"ef ?AEd1EBab34( gM32768 h:j1	Vabcg ?Eh수( i:jq_buf_put	efVabc ?i.1 .:jq_buf_byte	ef10 ) i:jq_buf_put	efVg0h ?i.1 .:jq_buf_byte	ef10 ) ?OEBab123EBab91( g-cb h:m0	+g1 ?!h.1 i\!h+g1 @g( XijBa+bj ) jM65536 k:jV	igj1 ?Ek수( Y:m1	h+g1 .1 ) l:jq_buf_put	efVi0k Y:m1	h+g1 ?l.1 .:jq_buf_byte	ef10 ) g:jq_buf_put	efVabc ?g.1 :jq_buf_byte	ef10
-
-# Emit unsigned integer a + newline into buffered stdout b/c.
 3-jq_emit_u64"bc dM32 e식da f:jq_buf_put	bcVd0e ?f.1 :jq_buf_byte	bc10
 
-# On-demand zero-DOM evaluator (7 args):
-#   a=json, b=pos, c=filter, d=steps, e=idx|(count<<16)|(raw<<32), f=outBuf, g=outState
 7-jq_eval'acd"fg b:jq_ws	ab ?GbZa.1 h&e65535 i&Te16	65535 jTe32 ?Ehi( k:jq_skip_val	ab ?Ek수.1 .:jq_emit	abkjfg ) k\B8d*h24 l\B8d+*h24	8 m\B8d+*h24	16 ?Ek1( ?DBab123( n:jq_buf_put	fg\b"null\n" ?n.1 .0 ) +b1 W<bZa( b:jq_ws	ab ?GbZa.1 ?EBab125( n:jq_buf_put	fg\b"null\n" ?n.1 .0 ) nb o:jq_skip_str	ab ?Eo수.1 b:jq_ws	ao ?O>bZaDBab58.1 +b1 b:jq_ws	ab ?:jq_key_eq	anoVcl+lm.:jq_eval	abcd+e1fg b:jq_skip_val	ab ?Eb수.1 b:jq_ws	ab ?GbZa.1 ?EBab44( +b1 ` ) ?EBab125( p:jq_buf_put	fg\b"null\n" ?p.1 .0 ) .1 ) .1 ) ?Ek2( ?DBab91( n:jq_buf_put	fg\b"null\n" ?n.1 .0 ) +b1 n0 W<bZa( b:jq_ws	ab ?GbZa.1 ?EBab93( o:jq_buf_put	fg\b"null\n" ?o.1 .0 ) ?Enl.:jq_eval	abcd+e1fg b:jq_skip_val	ab ?Eb수.1 b:jq_ws	ab ?GbZa.1 ?EBab44( +b1 +n1 ` ) ?EBab93( o:jq_buf_put	fg\b"null\n" ?o.1 .0 ) .1 ) .1 ) ?Ek3( ?DBab91.1 +b1 W<bZa( b:jq_ws	ab ?GbZa.1 ?EBab93.0 n:jq_eval	abcd+e1fg ?n.n b:jq_skip_val	ab ?Eb수.1 b:jq_ws	ab ?GbZa.1 ?EBab44( +b1 ` ) ?EBab93.0 .1 ) .1 ) ?Ek4( ?EBab91( +b1 n0 W<bZa( b:jq_ws	ab ?GbZa.1 ?EBab93.:jq_emit_u64	nfg b:jq_skip_val	ab ?Eb수.1 +n1 b:jq_ws	ab ?GbZa.1 ?EBab44( +b1 ` ) ?EBab93.:jq_emit_u64	nfg .1 ) .1 ) ?EBab123( +b1 n0 W<bZa( b:jq_ws	ab ?GbZa.1 ?EBab125.:jq_emit_u64	nfg b:jq_skip_str	ab ?Eb수.1 b:jq_ws	ab ?O>bZaDBab58.1 +b1 b:jq_skip_val	ab ?Eb수.1 +n1 b:jq_ws	ab ?GbZa.1 ?EBab44( +b1 ` ) ?EBab125.:jq_emit_u64	nfg .1 ) .1 ) ?EBab34( n:jq_skip_str	ab ?En수.1 oM32768 p:j1	Vabno ?Ep수.:jq_emit_u64	--nb2fg .:jq_emit_u64	pfg ) .:jq_emit_u64	0fg ) ?Ek5( ?DBab123.1 +b1 n:jq_buf_byte	fg91 ?n.1 n0 W<bZa( b:jq_ws	ab ?GbZa.1 ?EBab125( o:jq_buf_put	fg\b"]\n" ?o.1 .0 ) ?n( o:jq_buf_byte	fg44 ?o.1 ) ob p:jq_skip_str	ab ?Ep수.1 q:jq_buf_put	fgVaop ?q.1 b:jq_ws	ap ?O>bZaDBab58.1 +b1 b:jq_skip_val	ab ?Eb수.1 +n1 b:jq_ws	ab ?GbZa.1 ?EBab44( +b1 ` ) ?EBab125( r:jq_buf_put	fg\b"]\n" ?r.1 .0 ) .1 ) .1 ) 1
 
 2-jq_ws'a W<bZa( cBab ?OOOEc32Ec9Ec10Ec13	1	1 +b1 ' ) b

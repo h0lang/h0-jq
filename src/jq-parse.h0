@@ -1,0 +1,110 @@
+# jq-parse.h0: Full jq Filter Lexer & Recursive-Descent Parser (AST in 4 MiB ast_ptr)
+# AST node layout (40 bytes at ast_ptr + id):
+#   [+0]=op, [+8]=a, [+16]=b, [+24]=c, [+32]=d
+# Opcodes:
+#   1=IDENT  2=RECURSE  3=LIT  4=VAR  5=PIPE  6=COMMA  7=BINOP  8=NEG
+#   9=FIELD 10=INDEX   11=SLICE 12=ITER 13=ARR 14=OBJ 15=IF 16=TRY
+#  17=AS    18=REDUCE  19=FOREACH 20=CALL 21=DEF 22=ASSIGN 23=FORMAT
+#  24=STR_INTERP 25=OPT
+
+# Allocate 40-byte AST node and populate (op, a, b, c, d)
+6-jp_node"a g\B8a32 ?>+g40	4194304.0 \Q8a32+g40 h\B8a24 i\!h4194304 \Q8igb \Q8i+g8c \Q8i+g16d \Q8i+g24e \Q8i+g32f g
+
+# Read AST node fields (op, a, b, c, d)
+2-jp_op"a c\B8a24 d\!c4194304 \B8db
+2-jp_a"a c\B8a24 d\!c4194304 \B8d+b8
+2-jp_b"a c\B8a24 d\!c4194304 \B8d+b16
+2-jp_c"a c\B8a24 d\!c4194304 \B8d+b24
+2-jp_d"a c\B8a24 d\!c4194304 \B8d+b32
+
+# Skip whitespace and # comments in filter source 'a from pos b
+2-jp_ws'a W<bZa( cBab ?OOOEc32Ec9Ec10Ec13( +b1 ` ) ?Ec35( W<bZa( ?EBab10' +b1 ) ` ) ' ) b
+
+# Character class helpers
+1-jp_is_id0 OOOAGa65La90AGa97La122Ea95Ea36
+1-jp_is_id OOOAGa65La90AGa97La122AGa48La57Ea95
+1-jp_is_dig AGa48La57
+
+# Match keyword 'c at pos b in 'a (ensuring next byte is not an identifier char)
+3-jp_kw'ac ?<-ZabZc.0 d0 W<dZc( ?DBa+bdBcd.0 +d1 ) ?<+bZcZa( eBa+bZc ?:jp_is_id	e.0 ) 1
+
+# Match 2-char operator (bytes c, d) at pos b in 'a
+4-jp_op2'a ?<-Zab2.0 AEBabcEBa+b1d
+
+# Match 3-char operator (bytes c, d, e) at pos b in 'a
+5-jp_op3'a ?<-Zab3.0 AAEBabcEBa+b1dEBa+b2e
+
+# Top-level entry: parse full filter 'b into AST node id (0 on syntax error)
+2-jp_parse'b"a cM8 \Q8c0	0 d:jp_expr	abc ?!d.0 e:jp_ws	b\B8c0 ?DeZb.0 d
+
+# Expression precedence:
+#   jp_expr    -> def ... | jp_pipe
+#   jp_pipe    -> jp_comma ( '|' jp_pipe | 'as' $v '|' jp_pipe )?
+#   jp_comma   -> jp_assign ( ',' jp_assign )*
+#   jp_assign  -> jp_alt ( (= | |= | += | -= | *= | /= | %= | //=) jp_assign )?
+#   jp_alt     -> jp_or ( '//' jp_or )*
+#   jp_or      -> jp_and ( 'or' jp_and )*
+#   jp_and     -> jp_cmp ( 'and' jp_cmp )*
+#   jp_cmp     -> jp_add ( (== | != | <= | >= | < | >) jp_add )*
+#   jp_add     -> jp_mul ( (+ | -) jp_mul )*
+#   jp_mul     -> jp_unary ( (* | / | %) jp_unary )*
+#   jp_unary   -> '-' jp_unary | jp_postfix
+#   jp_postfix -> jp_primary ( .key | ."str" | [idx] | [a:b] | [] | ? )*
+
+# Parse expr (handles `def name[(params)]: body; rest`)
+3-jp_expr'b"ac d:jp_ws	b\B8c0 \Q8c0d ?:jp_kw	bd\b"def"( \Q8c0+d3 e:jp_ws	b\B8c0 ?GeZb.0 ?!:jp_is_id0	Bbe.0 f+e1 W<fZb( ?!:jp_is_id	Bbf' +f1 ) g:jv_str	aVbef ?!g.0 h0 e:jp_ws	bf ?<eZb( ?EBbe40( +e1 h:jv_list_new	a4 ?!h.0 W1( e:jp_ws	be ?GeZb.0 ?EBbe41( +e1 ' ) ?EBbe36 +e1 ie W<iZb( ?!:jp_is_id	Bbi' +i1 ) ?Eie.0 j:jv_str	aVbei ?!j.0 Y:jv_list_push	ahj e:jp_ws	bi ?GeZb.0 ?EBbe59( +e1 ` ) ?EBbe41( +e1 ' ) .0 ) ) ) e:jp_ws	be ?OGeZbDBbe58.0 \Q8c0+e1 i:jp_expr	abc ?!i.0 e:jp_ws	b\B8c0 ?OGeZbDBbe59.0 \Q8c0+e1 j:jp_expr	abc ?!j.0 .:jp_node	a21ghij ) :jp_pipe	abc
+
+# Pipe & `as $var | body`
+3-jp_pipe'b"ac d:jp_comma	abc ?!d.0 e:jp_ws	b\B8c0 ?:jp_kw	be\b"as"( \Q8c0+e2 f:jp_ws	b\B8c0 ?OGfZbDBbf36.0 +f1 gf W<gZb( ?!:jp_is_id	Bbg' +g1 ) ?Egf.0 h:jv_str	aVbfg ?!h.0 f:jp_ws	bg ?OGfZbDBbf124.0 \Q8c0+f1 i:jp_pipe	abc ?!i.0 .:jp_node	a17dhi0 ) ?A<eZbAEBbe124!:jp_op2	be124	61( \Q8c0+e1 f:jp_pipe	abc ?!f.0 .:jp_node	a5df0	0 ) d
+
+# Comma `,` (left-associative)
+3-jp_comma'b"ac d:jp_assign	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?OGeZbDBbe44' \Q8c0+e1 f:jp_assign	abc ?!f.0 d:jp_node	a6df0	0 ?!d.0 ) d
+
+# Assignment (=, |=, +=, -=, *=, /=, %=, //=) right-associative
+3-jp_assign'b"ac d:jp_assign_no_comma	abc d
+3-jp_assign_no_comma'b"ac d:jp_alt	abc ?!d.0 e:jp_ws	b\B8c0 ?GeZb.d f99 g0 ?:jp_op3	be47	47	61( f7 g3 ) ?!g( ?:jp_op2	be124	61( f1 g2 ) ) ?!g( ?:jp_op2	be43	61( f2 g2 ) ) ?!g( ?:jp_op2	be45	61( f3 g2 ) ) ?!g( ?:jp_op2	be42	61( f4 g2 ) ) ?!g( ?:jp_op2	be47	61( f5 g2 ) ) ?!g( ?:jp_op2	be37	61( f6 g2 ) ) ?!g( ?AEBbe61!:jp_op2	be61	61( f0 g1 ) ) ?!g.d \Q8c0+eg h:jp_assign_no_comma	abc ?!h.0 :jp_node	a22dhf0
+
+# Alternative `//`
+3-jp_alt'b"ac d:jp_or	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?!:jp_op2	be47	47' ?:jp_op3	be47	47	61' \Q8c0+e2 f:jp_or	abc ?!f.0 d:jp_node	a7df14	0 ?!d.0 ) d
+
+# Logical `or`
+3-jp_or'b"ac d:jp_and	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?!:jp_kw	be\b"or"' \Q8c0+e2 f:jp_and	abc ?!f.0 d:jp_node	a7df13	0 ?!d.0 ) d
+
+# Logical `and`
+3-jp_and'b"ac d:jp_cmp	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?!:jp_kw	be\b"and"' \Q8c0+e3 f:jp_cmp	abc ?!f.0 d:jp_node	a7df12	0 ?!d.0 ) d
+
+# Comparisons == != <= >= < >
+3-jp_cmp'b"ac d:jp_add	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?GeZb' f0 g0 ?:jp_op2	be61	61( f6 g2 ) ?!g( ?:jp_op2	be33	61( f7 g2 ) ) ?!g( ?:jp_op2	be60	61( f9 g2 ) ) ?!g( ?:jp_op2	be62	61( f11 g2 ) ) ?!g( ?EBbe60( f8 g1 ) ) ?!g( ?EBbe62( f10 g1 ) ) ?!g' \Q8c0+eg h:jp_add	abc ?!h.0 d:jp_node	a7dhf0 ?!d.0 ) d
+
+# Additive + -
+3-jp_add'b"ac d:jp_mul	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?GeZb' f0 ?AEBbe43!:jp_op2	be43	61( f1 ) ?AEBbe45!:jp_op2	be45	61( f2 ) ?!f' \Q8c0+e1 g:jp_mul	abc ?!g.0 d:jp_node	a7dgf0 ?!d.0 ) d
+
+# Multiplicative * / %
+3-jp_mul'b"ac d:jp_unary	abc ?!d.0 W1( e:jp_ws	b\B8c0 ?GeZb' f0 ?AEBbe42!:jp_op2	be42	61( f3 ) ?AAEBbe47!:jp_op2	be47	47!:jp_op2	be47	61( f4 ) ?AEBbe37!:jp_op2	be37	61( f5 ) ?!f' \Q8c0+e1 g:jp_unary	abc ?!g.0 d:jp_node	a7dgf0 ?!d.0 ) d
+
+# Unary -
+3-jp_unary'b"ac d:jp_ws	b\B8c0 ?A<dZbEBbd45( \Q8c0+d1 e:jp_unary	abc ?!e.0 .:jp_node	a8e0	0	0 ) :jp_postfix	abc
+
+# Postfix chain: .key, ."str", [expr], [a:b], [], ?
+3-jp_postfix'b"ac d:jp_primary	abc ?!d.0 :jp_post_loop	abcd
+
+4-jp_post_loop'b"ac W1( e\B8c0 f:jp_ws	be ?GfZb' gBbf ?Eg63( \Q8c0+f1 d:jp_node	a25d0	0	0 ?!d.0 ` ) ?Eg91( \Q8c0+f1 h:jp_ws	b\B8c0 ?GhZb.0 ?EBbh93( \Q8c0+h1 d:jp_node	a12d0	0	0 ?!d.0 ` ) ?EBbh58( \Q8c0+h1 i:jp_expr	abc ?!i.0 h:jp_ws	b\B8c0 ?OGhZbDBbh93.0 \Q8c0+h1 d:jp_node	a11d0i0 ?!d.0 ` ) i:jp_expr	abc ?!i.0 h:jp_ws	b\B8c0 ?GhZb.0 ?EBbh58( \Q8c0+h1 h:jp_ws	b\B8c0 ?GhZb.0 ?EBbh93( \Q8c0+h1 d:jp_node	a11di0	0 ?!d.0 ` ) j:jp_expr	abc ?!j.0 h:jp_ws	b\B8c0 ?OGhZbDBbh93.0 \Q8c0+h1 d:jp_node	a11dij0 ?!d.0 ` ) ?DBbh93.0 \Q8c0+h1 d:jp_node	a10di0	0 ?!d.0 ` ) ?Eg46( ?<+f1Zb( hBb+f1 ?Eh34( \Q8c0+f1 i:jp_str_lit	abc ?!i.0 d:jp_node	a9di0	0 ?!d.0 ` ) ?:jp_is_id0	h( i+f1 j+i1 W<jZb( ?!:jp_is_id	Bbj' +j1 ) k:jv_str	aVbij ?!k.0 \Q8c0j d:jp_node	a9dk0	0 ?!d.0 ` ) ) ' ) ' ) d
+
+# Parse a double-quoted string literal (with \(expr) interpolation support)
+# Returns AST node (LIT string or STR_INTERP)
+3-jp_str_lit'b"ac d:jp_ws	b\B8c0 ?OGdZbDBbd34.0 e+d1 f0 g0 W<eZb( hBbe ?Eh34' ?Eh92( ?<+e1Zb( ?EBb+e1	40( f1 ' ) ) +e2 ` ) +e1 ) ?!f( h:j8	bd ?Eh수.0 i:jv_str_unesc	aVbdh ?!i.0 \Q8c0h .:jp_node	a3i0	0	0 ) h:jv_list_new	a8 ?!h.0 e+d1 iM4096 j0 W<eZb( kBbe ?Ek34( ?j( l:jv_str	aVi0j m:jp_node	a3l0	0	0 Y:jv_list_push	ahm j0 ) \Q8c0+e1 .:jp_node	a24h0	0	0 ) ?Ek92( +e1 ?GeZb.0 lBbe ?El40( ?j( m:jv_str	aVi0j n:jp_node	a3m0	0	0 Y:jv_list_push	ahn j0 ) \Q8c0+e1 m:jp_expr	abc ?!m.0 n:jp_ws	b\B8c0 ?OGnZbDBbn41.0 Y:jv_list_push	ahm e+n1 ` ) ml ?El110 m10 ?El114 m13 ?El116 m9 ?El98 m8 ?El102 m12 ?<j4096( Xijm +j1 ) +e1 ` ) ?<j4096( Xijk +j1 ) +e1 ) 0
+
+# Primary expressions
+3-jp_primary'b"ac d:jp_ws	b\B8c0 ?GdZb.0 eBbd ?Ee46( ?:jp_op2	bd46	46( \Q8c0+d2 .:jp_node	a2	0	0	0	0 ) \Q8c0+d1 ?<+d1Zb( fBb+d1 ?Ef34( g:jp_str_lit	abc ?!g.0 h:jp_node	a1	0	0	0	0 .:jp_node	a9hg0	0 ) ?Ef91( g:jp_node	a1	0	0	0	0 .:jp_post_loop	abcg ) ?:jp_is_id0	f( g+d1 h+g1 W<hZb( ?!:jp_is_id	Bbh' +h1 ) i:jv_str	aVbgh ?!i.0 \Q8c0h j:jp_node	a1	0	0	0	0 .:jp_node	a9ji0	0 ) ) .:jp_node	a1	0	0	0	0 ) ?Ee40( \Q8c0+d1 f:jp_expr	abc ?!f.0 g:jp_ws	b\B8c0 ?OGgZbDBbg41.0 \Q8c0+g1 .f ) ?Ee91( \Q8c0+d1 f:jp_ws	b\B8c0 ?GfZb.0 ?EBbf93( \Q8c0+f1 .:jp_node	a13	0	0	0	0 ) g:jp_expr	abc ?!g.0 f:jp_ws	b\B8c0 ?OGfZbDBbf93.0 \Q8c0+f1 .:jp_node	a13g0	0	0 ) ?Ee123.:jp_obj	abc ?Ee34.:jp_str_lit	abc ?Ee36( f+d1 gf W<gZb( ?!:jp_is_id	Bbg' +g1 ) ?Egf.0 h:jv_str	aVbfg ?!h.0 \Q8c0g .:jp_node	a4h0	0	0 ) ?Ee64( f+d1 gf W<gZb( ?!:jp_is_id	Bbg' +g1 ) ?Egf.0 h:jv_str	aVbfg ?!h.0 \Q8c0g i:jp_ws	bg j0 ?A<iZbEBbi34( \Q8c0i j:jp_str_lit	abc ?!j.0 ) .:jp_node	a23hj0	0 ) ?:jp_is_dig	e( f:jn	bd ?Ef수.0 gM8 h:n7	Vbdfg ?!h.0 i:jv_num	a\B8g0 ?!i.0 \Q8c0f .:jp_node	a3i0	0	0 ) ?:jp_kw	bd\b"null"( \Q8c0+d4 .:jp_node	a3	8	0	0	0 ) ?:jp_kw	bd\b"true"( \Q8c0+d4 .:jp_node	a3	40	0	0	0 ) ?:jp_kw	bd\b"false"( \Q8c0+d5 .:jp_node	a3	24	0	0	0 ) ?:jp_kw	bd\b"if"( \Q8c0+d2 .:jp_if	abc ) ?:jp_kw	bd\b"try"( \Q8c0+d3 f:jp_unary	abc ?!f.0 g:jp_ws	b\B8c0 h0 ?:jp_kw	bg\b"catch"( \Q8c0+g5 h:jp_unary	abc ?!h.0 ) .:jp_node	a16fh0	0 ) ?:jp_kw	bd\b"reduce"( \Q8c0+d6 .:jp_reduce	abc ) ?:jp_kw	bd\b"foreach"( \Q8c0+d7 .:jp_foreach	abc ) ?:jp_is_id0	e( fd W<fZb( ?!:jp_is_id	Bbf' +f1 ) g:jv_str	aVbdf ?!g.0 \Q8c0f h:jp_ws	bf i0 j0 ?A<hZbEBbh40( \Q8c0+h1 i:jv_list_new	a4 ?!i.0 W1( h:jp_ws	b\B8c0 ?GhZb.0 ?EBbh41( \Q8c0+h1 ' ) k:jp_expr	abc ?!k.0 Y:jv_list_push	aik +j1 h:jp_ws	b\B8c0 ?GhZb.0 ?EBbh59( \Q8c0+h1 ` ) ?EBbh41( \Q8c0+h1 ' ) .0 ) ) .:jp_node	a20gij0 ) 0
+
+# Parse `if COND then A (elif C2 then B)* (else C)? end`
+3-jp_if'b"ac d:jp_expr	abc ?!d.0 e:jp_ws	b\B8c0 ?!:jp_kw	be\b"then".0 \Q8c0+e4 f:jp_expr	abc ?!f.0 e:jp_ws	b\B8c0 ?:jp_kw	be\b"elif"( \Q8c0+e4 g:jp_if	abc ?!g.0 .:jp_node	a15dfg0 ) ?:jp_kw	be\b"else"( \Q8c0+e4 g:jp_expr	abc ?!g.0 e:jp_ws	b\B8c0 ?!:jp_kw	be\b"end".0 \Q8c0+e3 .:jp_node	a15dfg0 ) ?:jp_kw	be\b"end"( \Q8c0+e3 g:jp_node	a1	0	0	0	0 .:jp_node	a15dfg0 ) 0
+
+# Parse `reduce EXPR as $var (INIT; UPDATE)`
+3-jp_reduce'b"ac d:jp_assign_no_comma	abc ?!d.0 e:jp_ws	b\B8c0 ?!:jp_kw	be\b"as".0 \Q8c0+e2 e:jp_ws	b\B8c0 ?OGeZbDBbe36.0 +e1 fe W<fZb( ?!:jp_is_id	Bbf' +f1 ) ?Efe.0 g:jv_str	aVbef ?!g.0 e:jp_ws	bf ?OGeZbDBbe40.0 \Q8c0+e1 h:jp_expr	abc ?!h.0 e:jp_ws	b\B8c0 ?OGeZbDBbe59.0 \Q8c0+e1 i:jp_expr	abc ?!i.0 e:jp_ws	b\B8c0 ?OGeZbDBbe41.0 \Q8c0+e1 :jp_node	a18dghi
+
+# Parse `foreach EXPR as $var (INIT; UPDATE [; EXTRACT])`
+3-jp_foreach'b"ac d:jp_assign_no_comma	abc ?!d.0 e:jp_ws	b\B8c0 ?!:jp_kw	be\b"as".0 \Q8c0+e2 e:jp_ws	b\B8c0 ?OGeZbDBbe36.0 +e1 fe W<fZb( ?!:jp_is_id	Bbf' +f1 ) ?Efe.0 g:jv_str	aVbef ?!g.0 e:jp_ws	bf ?OGeZbDBbe40.0 \Q8c0+e1 h:jp_expr	abc ?!h.0 e:jp_ws	b\B8c0 ?OGeZbDBbe59.0 \Q8c0+e1 i:jp_expr	abc ?!i.0 e:jp_ws	b\B8c0 j0 ?A<eZbEBbe59( \Q8c0+e1 j:jp_expr	abc ?!j.0 e:jp_ws	b\B8c0 ) ?OGeZbDBbe41.0 \Q8c0+e1 k:jv_list_new	a4 ?!k.0 Y:jv_list_push	akh Y:jv_list_push	aki Y:jv_list_push	akj :jp_node	a19dgk0
+
+# Parse object constructor `{ k: v, "k": v, (expr): v, k, $v }`
+3-jp_obj'b"ac d:jp_ws	b\B8c0 \Q8c0+d1 e:jv_list_new	a8 ?!e.0 d:jp_ws	b\B8c0 ?GdZb.0 ?EBbd125( \Q8c0+d1 .:jp_node	a14e0	0	0 ) W1( d:jp_ws	b\B8c0 ?GdZb.0 fBbd g0 h0 ?Ef40( \Q8c0+d1 g:jp_expr	abc ?!g.0 d:jp_ws	b\B8c0 ?OGdZbDBbd41.0 \Q8c0+d1 d:jp_ws	b\B8c0 ?OGdZbDBbd58.0 \Q8c0+d1 h:jp_assign_no_comma	abc ?!h.0 ) ?Ef34( g:jp_str_lit	abc ?!g.0 d:jp_ws	b\B8c0 ?A<dZbEBbd58( \Q8c0+d1 h:jp_assign_no_comma	abc ?!h.0 ) ?!h( i:jp_node	a1	0	0	0	0 h:jp_node	a10ig0	0 ) ) ?Ef36( i+d1 ji W<jZb( ?!:jp_is_id	Bbj' +j1 ) ?Eji.0 k:jv_str	aVbij ?!k.0 \Q8c0j g:jp_node	a3k0	0	0 d:jp_ws	bj ?A<dZbEBbd58( \Q8c0+d1 h:jp_assign_no_comma	abc ?!h.0 ) ?!h( h:jp_node	a4k0	0	0 ) ) ?!g( ?!:jp_is_id0	f.0 id W<iZb( ?!:jp_is_id	Bbi' +i1 ) j:jv_str	aVbdi ?!j.0 \Q8c0i g:jp_node	a3j0	0	0 d:jp_ws	bi ?A<dZbEBbd58( \Q8c0+d1 h:jp_assign_no_comma	abc ?!h.0 ) ?!h( k:jp_node	a1	0	0	0	0 h:jp_node	a9kj0	0 ) ) Y:jv_list_push	aeg Y:jv_list_push	aeh d:jp_ws	b\B8c0 ?GdZb.0 ?EBbd44( \Q8c0+d1 ` ) ?EBbd125( \Q8c0+d1 .:jp_node	a14e0	0	0 ) .0 ) 0

@@ -1,0 +1,200 @@
+# jq-builtins.h0: Comprehensive jq 1.7.1 Standard Builtins, Formatters, String/Array/Math & Regex Ops
+
+# Main builtin dispatcher:
+#   a=ctx, b=name_str_val, c=args_list (or 0), d=nargs, e=input_val, f=out_list -> 0 ok / 1 err
+6-jb_call"a g:jv_seq_lit	ab\b"empty" ?g.0 g:jv_seq_lit	ab\b"not" ?g( h:jv_truthy	ae Y:jv_list_push	af다h24	40 .0 ) g:jv_seq_lit	ab\b"type" ?g.:jb_type	aef g:jv_seq_lit	ab\b"length" ?g.:jb_length	aef g:jv_seq_lit	ab\b"utf8bytelength" ?g.:jb_utf8len	aef g:jv_seq_lit	ab\b"keys" ?g.:jb_keys	aef1 g:jv_seq_lit	ab\b"keys_unsorted" ?g.:jb_keys	aef0 g:jv_seq_lit	ab\b"values" ?g( h:jv_tag	ae ?h Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"null" ?g( Y:jv_list_push	af8 .0 ) g:jv_seq_lit	ab\b"true" ?g( Y:jv_list_push	af40 .0 ) g:jv_seq_lit	ab\b"false" ?g( Y:jv_list_push	af24 .0 ) g:jv_seq_lit	ab\b"arrays" ?g( h:jv_tag	ae ?Eh5 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"objects" ?g( h:jv_tag	ae ?Eh6 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"iterables" ?g( h:jv_tag	ae ?OEh5Eh6 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"booleans" ?g( h:jv_tag	ae ?OEh1Eh2 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"numbers" ?g( h:jv_tag	ae ?Eh3 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"strings" ?g( h:jv_tag	ae ?Eh4 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"nulls" ?g( h:jv_tag	ae ?!h Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"scalars" ?g( h:jv_tag	ae ?<h5 Y:jv_list_push	afe .0 ) g:jv_seq_lit	ab\b"select" ?g.:jb_select	acdef g:jv_seq_lit	ab\b"map" ?g.:jb_map	acdef g:jv_seq_lit	ab\b"map_values" ?g.:jb_map_values	acdef g:jv_seq_lit	ab\b"add" ?g.:jb_add	aef g:jv_seq_lit	ab\b"reverse" ?g.:jb_reverse	aef g:jv_seq_lit	ab\b"sort" ?g.:jb_sort	aef g:jv_seq_lit	ab\b"sort_by" ?g.:jb_sort_by	acdef g:jv_seq_lit	ab\b"group_by" ?g.:jb_group_by	acdef g:jv_seq_lit	ab\b"unique" ?g.:jb_unique	aef g:jv_seq_lit	ab\b"unique_by" ?g.:jb_unique_by	acdef g:jv_seq_lit	ab\b"min" ?g.:jb_minmax	aef0 g:jv_seq_lit	ab\b"max" ?g.:jb_minmax	aef1 g:jv_seq_lit	ab\b"min_by" ?g.:jb_minmax_by	acdef0 g:jv_seq_lit	ab\b"max_by" ?g.:jb_minmax_by	acdef1 :jb_call_2	abcdef
+
+6-jb_call_2"a g:jv_seq_lit	ab\b"flatten" ?g.:jb_flatten	acdef g:jv_seq_lit	ab\b"has" ?g.:jb_has	acdef g:jv_seq_lit	ab\b"in" ?g.:jb_in	acdef g:jv_seq_lit	ab\b"contains" ?g.:jb_contains	acdef0 g:jv_seq_lit	ab\b"inside" ?g.:jb_contains	acdef1 g:jv_seq_lit	ab\b"tonumber" ?g.:jb_tonumber	aef g:jv_seq_lit	ab\b"tostring" ?g( h:jb_tostring_val	ae Y:jv_list_push	afh .0 ) g:jv_seq_lit	ab\b"tojson" ?g( h:jb_tojson_val	ae Y:jv_list_push	afh .0 ) g:jv_seq_lit	ab\b"fromjson" ?g.:jb_fromjson	aef g:jv_seq_lit	ab\b"ascii_downcase" ?g.:jb_case	aef0 g:jv_seq_lit	ab\b"ascii_upcase" ?g.:jb_case	aef1 g:jv_seq_lit	ab\b"explode" ?g.:jb_explode	aef g:jv_seq_lit	ab\b"implode" ?g.:jb_implode	aef g:jv_seq_lit	ab\b"startswith" ?g.:jb_starts_ends	acdef0 g:jv_seq_lit	ab\b"endswith" ?g.:jb_starts_ends	acdef1 g:jv_seq_lit	ab\b"ltrimstr" ?g.:jb_trimstr	acdef0 g:jv_seq_lit	ab\b"rtrimstr" ?g.:jb_trimstr	acdef1 g:jv_seq_lit	ab\b"trim" ?g.:jb_trim	aef3 g:jv_seq_lit	ab\b"ltrim" ?g.:jb_trim	aef1 g:jv_seq_lit	ab\b"rtrim" ?g.:jb_trim	aef2 g:jv_seq_lit	ab\b"split" ?g.:jb_split	acdef g:jv_seq_lit	ab\b"join" ?g.:jb_join	acdef g:jv_seq_lit	ab\b"to_entries" ?g.:jb_to_entries	aef g:jv_seq_lit	ab\b"from_entries" ?g.:jb_from_entries	aef g:jv_seq_lit	ab\b"with_entries" ?g.:jb_with_entries	acdef :jb_call_3	abcdef
+
+6-jb_call_3"a g:jv_seq_lit	ab\b"range" ?g.:jb_range	acdef g:jv_seq_lit	ab\b"any" ?g.:jb_any_all	acdef0 g:jv_seq_lit	ab\b"all" ?g.:jb_any_all	acdef1 g:jv_seq_lit	ab\b"first" ?g.:jb_first_last	acdef0 g:jv_seq_lit	ab\b"last" ?g.:jb_first_last	acdef1 g:jv_seq_lit	ab\b"nth" ?g.:jb_nth	acdef g:jv_seq_lit	ab\b"limit" ?g.:jb_limit	acdef g:jv_seq_lit	ab\b"isempty" ?g.:jb_isempty	acdef g:jv_seq_lit	ab\b"indices" ?g.:jb_indices_fn	acdef0 g:jv_seq_lit	ab\b"index" ?g.:jb_indices_fn	acdef1 g:jv_seq_lit	ab\b"rindex" ?g.:jb_indices_fn	acdef2 g:jv_seq_lit	ab\b"transpose" ?g.:jb_transpose	aef g:jv_seq_lit	ab\b"del" ?g.:jb_del	acdef g:jv_seq_lit	ab\b"path" ?g.:jb_path	acdef g:jv_seq_lit	ab\b"getpath" ?g.:jb_getpath_fn	acdef g:jv_seq_lit	ab\b"setpath" ?g.:jb_setpath_fn	acdef g:jv_seq_lit	ab\b"delpaths" ?g.:jb_delpaths_fn	acdef g:jv_seq_lit	ab\b"paths" ?g.:jb_paths_fn	acdef g:jv_seq_lit	ab\b"leaf_paths" ?g.:jb_leaf_paths	aef g:jv_seq_lit	ab\b"recurse" ?g.:jb_recurse_fn	acdef g:jv_seq_lit	ab\b"walk" ?g.:jb_walk_fn	acdef g:jv_seq_lit	ab\b"while" ?g.:jb_while_until	acdef0 g:jv_seq_lit	ab\b"until" ?g.:jb_while_until	acdef1 g:jv_seq_lit	ab\b"error" ?g.:jb_error_fn	acdef :jb_call_4	abcdef
+
+6-jb_call_4"a g:jv_seq_lit	ab\b"floor" ?g.:jb_math1	aef0 g:jv_seq_lit	ab\b"ceil" ?g.:jb_math1	aef1 g:jv_seq_lit	ab\b"round" ?g.:jb_math1	aef2 g:jv_seq_lit	ab\b"trunc" ?g.:jb_math1	aef3 g:jv_seq_lit	ab\b"fabs" ?g.:jb_math1	aef4 g:jv_seq_lit	ab\b"abs" ?g.:jb_math1	aef4 g:jv_seq_lit	ab\b"sqrt" ?g.:jb_math1	aef5 g:jv_seq_lit	ab\b"nan" ?g( h:jv_num	a9221120237041090560 Y:jv_list_push	afh .0 ) g:jv_seq_lit	ab\b"infinite" ?g( h:jv_num	a9218868437227405312 Y:jv_list_push	afh .0 ) g:jv_seq_lit	ab\b"isnan" ?g.:jb_is_special	aef0 g:jv_seq_lit	ab\b"isinfinite" ?g.:jb_is_special	aef1 g:jv_seq_lit	ab\b"isfinite" ?g.:jb_is_special	aef2 g:jv_seq_lit	ab\b"pow" ?g.:jb_pow	acdef g:jv_seq_lit	ab\b"test" ?g.:jb_re_test	acdef g:jv_seq_lit	ab\b"match" ?g.:jb_re_match	acdef g:jv_seq_lit	ab\b"scan" ?g.:jb_re_scan	acdef g:jv_seq_lit	ab\b"sub" ?g.:jb_re_sub	acdef0 g:jv_seq_lit	ab\b"gsub" ?g.:jb_re_sub	acdef1 g:jv_seq_lit	ab\b"splits" ?g.:jb_re_splits	acdef g:jv_seq_lit	ab\b"debug" ?g( Y:jv_list_push	afe .0 ) :je_err	a\b"unknown builtin function"
+
+# --- Basic Inspection ---
+3-jb_type"a d:jv_tag	ab ?!d( e:jv_str	a\b"null" Y:jv_list_push	ace .0 ) ?Ed1( e:jv_str	a\b"boolean" Y:jv_list_push	ace .0 ) ?Ed2( e:jv_str	a\b"boolean" Y:jv_list_push	ace .0 ) ?Ed3( e:jv_str	a\b"number" Y:jv_list_push	ace .0 ) ?Ed4( e:jv_str	a\b"string" Y:jv_list_push	ace .0 ) ?Ed5( e:jv_str	a\b"array" Y:jv_list_push	ace .0 ) e:jv_str	a\b"object" Y:jv_list_push	ace 0
+
+3-jb_length"a d:jv_tag	ab ?!d( e:jv_u64	a0 Y:jv_list_push	ace .0 ) ?Ed3( e:jv_num_bits	ab f:jv_num	a&e9223372036854775807 Y:jv_list_push	acf .0 ) ?Ed4( e:jb_str_charlen	ab f:jv_u64	ae Y:jv_list_push	acf .0 ) ?Ed5( e:jv_alen	ab f:jv_u64	ae Y:jv_list_push	acf .0 ) ?Ed6( e:jv_olen	ab f:jv_u64	ae Y:jv_list_push	acf .0 ) :je_err	a\b"boolean has no length"
+
+3-jb_utf8len"a d:jv_tag	ab ?Dd4.:je_err	a\b"utf8bytelength requires string" e:jv_slen	ab f:jv_u64	ae Y:jv_list_push	acf 0
+
+# UTF-8 codepoint count and codepoint slice for string Value b
+2-jb_str_charlen"a c\B8a0 d\!c\B8a16 e\B8d+b8 f0 g0 W<fe( hBd++b16f ?D&h192	128 +g1 +f1 ) g
+4-jb_str_slice_cp"a e\B8a0 f\!e\B8a16 g\B8f+b8 h0 i0 j0 W<hg( kBf++b16h ?D&k192	128( ?Eic( jh ' ) +i1 ) +h1 ) ?<ic jg kh W<kg( lBf++b16k ?D&l192	128( ?Eid' +i1 ) +k1 ) l-kj m:jv_str_raw	al ?!m.0 n0 W<nl( Xf++m16nBf+++b16jn +n1 ) m
+
+# keys (d=1 sorted) / keys_unsorted (d=0)
+4-jb_keys"a e:jv_tag	ab ?Ee6( ?d b:jv_sort_obj	ab f:jv_olen	ab g:jv_arr	af h0 W<hf( i:jv_okey	abh Y:jv_aset	aghi +h1 ) Y:jv_list_push	acg .0 ) ?Ee5( f:jv_alen	ab g:jv_arr	af h0 W<hf( i:jv_u64	ah Y:jv_aset	aghi +h1 ) Y:jv_list_push	acg .0 ) :je_err	a\b"cannot get keys of scalar"
+
+# --- Functional: select, map, map_values, add ---
+5-jb_select"a ?Dc1.:je_err	a\b"select expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_len	ag j0 W<ji( k:jv_list_get	agj l:jv_truthy	ak ?l Y:jv_list_push	aed +j1 ) 0
+
+5-jb_map"a ?Dc1.:je_err	a\b"map expects 1 arg" f:jv_list_get	ab0 g:jv_tag	ad h:jv_list_new	a8 ?Eg5( i:jv_alen	ad j0 W<ji( k:jv_aget	adj l:je_eval	afkh ?l.1 +j1 ) m:jv_list_to_arr	ah Y:jv_list_push	aem .0 ) ?Eg6( i:jv_olen	ad j0 W<ji( k:jv_oval	adj l:je_eval	afkh ?l.1 +j1 ) m:jv_list_to_arr	ah Y:jv_list_push	aem .0 ) :je_err	a\b"cannot map over scalar"
+
+5-jb_map_values"a ?Dc1.:je_err	a\b"map_values expects 1 arg" f:jv_list_get	ab0 g:jv_tag	ad ?Eg5( h:jv_alen	ad i:jv_list_new	a+h4 j0 W<jh( k:jv_aget	adj l:jv_list_new	a4 m:je_eval	afkl ?m.1 n:jv_list_len	al ?n( o:jv_list_get	al0 Y:jv_list_push	aio ) +j1 ) p:jv_list_to_arr	ai Y:jv_list_push	aep .0 ) ?Eg6( h:jv_olen	ad i:jv_list_new	a+Sh1	4 j0 W<jh( k:jv_okey	adj l:jv_oval	adj m:jv_list_new	a4 n:je_eval	aflm ?n.1 o:jv_list_len	am ?o( p:jv_list_get	am0 Y:jv_list_push	aik Y:jv_list_push	aip ) +j1 ) q:jv_pairs_to_obj	ai Y:jv_list_push	aeq .0 ) :je_err	a\b"cannot map_values over scalar"
+
+3-jb_add"a d:jv_tag	ab ?Dd5.:je_err	a\b"add requires array" e:jv_alen	ab ?!e( Y:jv_list_push	ac8 .0 ) f:jv_aget	ab0 g1 W<ge( h:jv_aget	abg f:je_apply_binop	a1fh ?!f.1 +g1 ) Y:jv_list_push	acf 0
+
+3-jb_reverse"a d:jv_tag	ab ?Dd5.:je_err	a\b"reverse requires array" e:jv_alen	ab f:jv_arr	ae g0 W<ge( h:jv_aget	ab--e1g Y:jv_aset	afgh +g1 ) Y:jv_list_push	acf 0
+
+# --- Sorting, Grouping, Unique, Min/Max ---
+3-jb_sort"a d:jv_tag	ab ?Dd5.:je_err	a\b"sort requires array" e:jb_sort_arr	ab Y:jv_list_push	ace 0
+
+2-jb_sort_arr"a c:jv_alen	ab ?<c2.b d:jv_arr	ac e0 W<ec( f:jv_aget	abe Y:jv_aset	adef +e1 ) f1 W<fc( g:jv_aget	adf hf W>h0( i:jv_aget	ad-h1 j:jv_cmp	aig ?Dj2' Y:jv_aset	adhi -h1 ) Y:jv_aset	adhg +f1 ) d
+
+# Helper: compute key array for sort_by / group_by / unique_by / min_by / max_by
+# Returns parallel array of key arrays (one per element)
+3-jb_eval_keys"a d:jv_alen	ab e:jv_arr	ad f0 W<fd( g:jv_aget	abf h:jv_list_new	a4 i:je_eval	acgh ?i.0 j:jv_list_to_arr	ah Y:jv_aset	aefj +f1 ) e
+
+# Sort array b by parallel key array c (insertion sort, stable!) -> returns sorted array
+3-jb_sort_with_keys"a d:jv_alen	ab ?<d2.b e:jv_arr	ad f:jv_arr	ad g0 W<gd( h:jv_aget	abg i:jv_aget	acg Y:jv_aset	aegh Y:jv_aset	afgi +g1 ) g1 W<gd( h:jv_aget	aeg i:jv_aget	afg jg W>j0( k:jv_aget	af-j1 l:jv_cmp	aki ?Dl2' m:jv_aget	ae-j1 Y:jv_aset	aejm Y:jv_aset	afjk -j1 ) Y:jv_aset	aejh Y:jv_aset	afji +g1 ) e
+
+5-jb_sort_by"a ?Dc1.:je_err	a\b"sort_by expects 1 arg" f:jv_tag	ad ?Df5.:je_err	a\b"sort_by requires array" g:jv_list_get	ab0 h:jb_eval_keys	adg ?!h.1 i:jb_sort_with_keys	adh Y:jv_list_push	aei 0
+
+5-jb_group_by"a ?Dc1.:je_err	a\b"group_by expects 1 arg" f:jv_tag	ad ?Df5.:je_err	a\b"group_by requires array" g:jv_list_get	ab0 h:jv_alen	ad ?!h( i:jv_arr	a0 Y:jv_list_push	aei .0 ) i:jb_eval_keys	adg ?!i.1 j:jb_sort_with_keys	adi k:jb_eval_keys	ajg ?!k.1 l:jv_list_new	a8 m0 W<mh( n:jv_list_new	a4 o:jv_aget	akm p:jv_aget	ajm Y:jv_list_push	anp +m1 W<mh( q:jv_aget	akm r:jv_cmp	aoq ?r' s:jv_aget	ajm Y:jv_list_push	ans +m1 ) t:jv_list_to_arr	an Y:jv_list_push	alt ) u:jv_list_to_arr	al Y:jv_list_push	aeu 0
+
+3-jb_unique"a d:jv_tag	ab ?Dd5.:je_err	a\b"unique requires array" e:jb_sort_arr	ab f:jv_alen	ae ?!f( Y:jv_list_push	ace .0 ) g:jv_list_new	a+f4 h:jv_aget	ae0 Y:jv_list_push	agh i1 W<if( j:jv_aget	aei k:jv_cmp	ahj ?k( Y:jv_list_push	agj hj ) +i1 ) l:jv_list_to_arr	ag Y:jv_list_push	acl 0
+
+5-jb_unique_by"a ?Dc1.:je_err	a\b"unique_by expects 1 arg" f:jv_tag	ad ?Df5.:je_err	a\b"unique_by requires array" g:jv_list_get	ab0 h:jv_alen	ad ?!h( Y:jv_list_push	aed .0 ) i:jb_eval_keys	adg ?!i.1 j:jb_sort_with_keys	adi k:jb_eval_keys	ajg ?!k.1 l:jv_list_new	a+h4 m:jv_aget	ak0 n:jv_aget	aj0 Y:jv_list_push	aln o1 W<oh( p:jv_aget	ako q:jv_cmp	amp ?q( r:jv_aget	ajo Y:jv_list_push	alr mp ) +o1 ) s:jv_list_to_arr	al Y:jv_list_push	aes 0
+
+4-jb_minmax"a e:jv_tag	ab ?De5.:je_err	a\b"min/max requires array" f:jv_alen	ab ?!f( Y:jv_list_push	ac8 .0 ) g:jv_aget	ab0 h1 W<hf( i:jv_aget	abh j:jv_cmp	agi ?d( ?Ej1 gi ) ?!d( ?Ej2 gi ) +h1 ) Y:jv_list_push	acg 0
+
+6-jb_minmax_by"a ?Dc1.:je_err	a\b"min_by/max_by expects 1 arg" g:jv_tag	ad ?Dg5.:je_err	a\b"min_by/max_by requires array" h:jv_alen	ad ?!h( Y:jv_list_push	ae8 .0 ) i:jv_list_get	ab0 j:jb_eval_keys	adi ?!j.1 k:jv_aget	ad0 l:jv_aget	aj0 m1 W<mh( n:jv_aget	ajm o:jv_cmp	aln ?f( ?Eo1( k:jv_aget	adm ln ) ) ?!f( ?Eo2( k:jv_aget	adm ln ) ) +m1 ) Y:jv_list_push	aek 0
+
+# --- flatten, has, in, contains/inside ---
+5-jb_flatten"a f:jv_tag	ad ?Df5.:je_err	a\b"flatten requires array" g수 ?c( h:jv_list_get	ab0 i:jv_list_new	a4 j:je_eval	ahdi ?j.1 k:jv_list_len	ai ?k( l:jv_list_get	ai0 m:jv_num_bits	al g\FIm ) ) n:jv_list_new	a8 Y:jb_flat_rec	adgn o:jv_list_to_arr	an Y:jv_list_push	aeo 0
+
+4-jb_flat_rec"a e:jv_alen	ab f0 W<fe( g:jv_aget	abf h:jv_tag	ag ?AEh5>c0( Y:jb_flat_rec	ag-c1d ) ?!AEh5>c0 Y:jv_list_push	adg +f1 ) 0
+
+5-jb_has"a ?Dc1.:je_err	a\b"has expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_len	ag j0 W<ji( k:jv_list_get	agj l:jb_has_one	adk Y:jv_list_push	ae다l40	24 +j1 ) 0
+5-jb_in"a ?Dc1.:je_err	a\b"in expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_len	ag j0 W<ji( k:jv_list_get	agj l:jb_has_one	akd Y:jv_list_push	ae다l40	24 +j1 ) 0
+
+3-jb_has_one"a d:jv_tag	ab e:jv_tag	ac ?AEd6Ee4( f:jv_oget	abc .!!f ) ?AEd5Ee3( f:jv_alen	ab g:jv_num_bits	ac h\FIg ?Th63.0 .<hf ) 0
+
+6-jb_contains"a ?Dc1.:je_err	a\b"contains/inside expects 1 arg" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_len	ah k0 W<kj( l:jv_list_get	ahk m0 ?f m:jb_contains_val	ald ?!f m:jb_contains_val	adl Y:jv_list_push	ae다m40	24 +k1 ) 0
+
+3-jb_contains_val"a d:jv_tag	ab e:jv_tag	ac ?Dde.0 ?<d4( f:jv_cmp	abc .!f ) ?Ed4.:jb_str_contains	abc ?Ed5( f:jv_alen	ac g:jv_alen	ab h0 W<hf( i:jv_aget	ach j0 k0 W<kg( l:jv_aget	abk m:jb_contains_val	ali ?m( j1 ' ) +k1 ) ?!j.0 +h1 ) .1 ) f:jv_olen	ac g0 W<gf( h:jv_okey	acg i:jv_oval	acg j:jv_oget	abh ?!j.0 k:jb_contains_val	aji ?!k.0 +g1 ) 1
+
+3-jb_str_contains"a d:jv_slen	ab e:jv_slen	ac ?!e.1 ?>ed.0 f0 W<f+-de1( g1 h0 W<he( i:jv_sbyte	ab+fh j:jv_sbyte	ach ?Dij( g0 ' ) +h1 ) ?g.1 +f1 ) 0
+
+# --- Conversions: tonumber, tostring, tojson, fromjson, case, explode/implode ---
+3-jb_tonumber"a d:jv_tag	ab ?Ed3( Y:jv_list_push	acb .0 ) ?Ed4( e\B8a0 f\!e\B8a16 g\B8f+b8 h\!+e+b16g iM8 j:n7	hi ?!j.:je_err	a\b"cannot convert string to number" k:jv_num	a\B8i0 Y:jv_list_push	ack .0 ) :je_err	a\b"cannot convert to number"
+
+2-jb_tostring_val"a c:jv_tag	ab ?Ec4.b :jb_tojson_val	ab
+
+# Serialize Value b to compact JSON string Value
+2-jb_tojson_val"a c\B8a48 d\B8a56 e\B8a64 f:m0	65536 ?!f.0 \Q8a48	1 \Q8a56f \Q8a64	0 Y:jv_out_val	ab0 g\B8a64 h\!fg i:jv_str	ah Y:m1	f65536 \Q8a48c \Q8a56d \Q8a64e i
+
+3-jb_fromjson"a d:jv_tag	ab ?Dd4.:je_err	a\b"fromjson requires string" e\B8a0 f\!e\B8a16 g\B8f+b8 h\!+e+b16g iM8 j:jv_parse_doc	ah0i ?!j.:je_err	a\b"invalid JSON in fromjson" Y:jv_list_push	acj 0
+
+4-jb_case"a e:jv_tag	ab ?De4.:je_err	a\b"ascii_downcase/upcase requires string" f:jv_slen	ab g:jv_str_raw	af ?!g.1 h\B8a0 i\!h\B8a16 j0 W<jf( kBi++b16j ?d( ?AGk97Lk122 -k32 ) ?!d( ?AGk65Lk90 +k32 ) Xi++g16jk +j1 ) Y:jv_list_push	acg 0
+
+3-jb_explode"a d:jv_tag	ab ?Dd4.:je_err	a\b"explode requires string" e\B8a0 f\!e\B8a16 g\B8f+b8 h\!+e+b16g i:jv_list_new	a+g4 j0 W<jg( k:u4	hj ?Ek수.:je_err	a\b"invalid utf-8" l:jv_u64	a&k2097151 Y:jv_list_push	ail jTk21 ) m:jv_list_to_arr	ai Y:jv_list_push	acm 0
+
+3-jb_implode"a d:jv_tag	ab ?Dd5.:je_err	a\b"implode requires array" e:jv_alen	ab f:m0	+*e4	16 ?!f.1 g\!f+*e4	16 h0 i0 W<ie( j:jv_aget	abi k:jv_num_bits	aj l\FIk m:u5	ghl ?Em수( Y:m1	f+*e4	16 .:je_err	a\b"invalid codepoint" ) hm +i1 ) n:jv_str	aVg0h Y:m1	f+*e4	16 Y:jv_list_push	acn 0
+
+# --- Strings: startswith, endswith, ltrimstr, rtrimstr, trim, split, join ---
+6-jb_starts_ends"a ?Dc1.:je_err	a\b"startswith/endswith expects 1 arg" g:jv_tag	ad ?Dg4.:je_err	a\b"requires string" h:jv_list_get	ab0 i:jv_list_new	a4 j:je_eval	ahdi ?j.1 k:jv_list_len	ai l0 W<lk( m:jv_list_get	ail n:jv_tag	am ?Dn4.:je_err	a\b"arg must be string" o:jv_slen	ad p:jv_slen	am q0 ?Lpo( r다f-op0 q1 s0 W<sp( t:jv_sbyte	ad+rs u:jv_sbyte	ams ?Dtu( q0 ' ) +s1 ) ) Y:jv_list_push	ae다q40	24 +l1 ) 0
+
+6-jb_trimstr"a ?Dc1.:je_err	a\b"ltrimstr/rtrimstr expects 1 arg" g:jv_tag	ad ?Dg4( Y:jv_list_push	aed .0 ) h:jv_list_get	ab0 i:jv_list_new	a4 j:je_eval	ahdi ?j.1 k:jv_list_len	ai l0 W<lk( m:jv_list_get	ail n:jv_tag	am ?Dn4( Y:jv_list_push	aed +l1 ` ) o:jv_slen	ad p:jv_slen	am q0 ?Lpo( r다f-op0 q1 s0 W<sp( t:jv_sbyte	ad+rs u:jv_sbyte	ams ?Dtu( q0 ' ) +s1 ) ) ?q( r:jv_str_raw	a-op s\B8a0 t\!s\B8a16 u다f0p v0 W<v-op( Xt++r16vBt+++d16uv +v1 ) Y:jv_list_push	aer ) ?!q Y:jv_list_push	aed +l1 ) 0
+
+4-jb_trim"a e:jv_tag	ab ?De4.:je_err	a\b"trim requires string" f:jv_slen	ab g0 hf ?&d1( W<gh( i:jv_sbyte	abg ?!:jr_is_s	i' +g1 ) ) ?&d2( W>hg( i:jv_sbyte	ab-h1 ?!:jr_is_s	i' -h1 ) ) i-hg j:jv_str_raw	ai k\B8a0 l\!k\B8a16 m0 W<mi( Xl++j16mBl+++b16gm +m1 ) Y:jv_list_push	acj 0
+
+5-jb_split"a ?Dc1.:je_err	a\b"split expects 1 arg" f:jv_tag	ad ?Df4.:je_err	a\b"split requires string" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_len	ah k0 W<kj( l:jv_list_get	ahk m:jv_tag	al ?Dm4.:je_err	a\b"split separator must be string" n:jb_split_str	adl Y:jv_list_push	aen +k1 ) 0
+
+3-jb_split_str"a d:jv_slen	ab e:jv_slen	ac f:jv_list_new	a8 ?!e( g\B8a0 h\!g\B8a16 i\!+g+b16d j0 W<jd( k:u4	ij ?Ek수( +j1 ` ) lTk21 m:jv_str	aVijl Y:jv_list_push	afm jl ) .:jv_list_to_arr	af ) g0 h0 W<h+-de1( i1 j0 W<je( k:jv_sbyte	ab+hj l:jv_sbyte	acj ?Dkl( i0 ' ) +j1 ) ?i( m-hg n:jv_str_raw	am o\B8a0 p\!o\B8a16 q0 W<qm( Xp++n16qBp+++b16gq +q1 ) Y:jv_list_push	afn +he gh ` ) +h1 ) m-dg n:jv_str_raw	am o\B8a0 p\!o\B8a16 q0 W<qm( Xp++n16qBp+++b16gq +q1 ) Y:jv_list_push	afn :jv_list_to_arr	af
+
+5-jb_join"a ?Dc1.:je_err	a\b"join expects 1 arg" f:jv_tag	ad ?Df5.:je_err	a\b"join requires array" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_len	ah k0 W<kj( l:jv_list_get	ahk m:jv_tag	al ?Dm4.:je_err	a\b"join separator must be string" n:jv_str	a\b"" o:jv_alen	ad p0 W<po( ?p n:je_str_cat	anl q:jv_aget	adp r:jv_tag	aq ?r( s:jb_tostring_val	aq n:je_str_cat	ans ) +p1 ) Y:jv_list_push	aen +k1 ) 0
+
+# --- Entries ---
+3-jb_to_entries"a d:jv_tag	ab ?Dd6.:je_err	a\b"to_entries requires object" e:jv_olen	ab f:jv_arr	ae g:jv_str	a\b"key" h:jv_str	a\b"value" i0 W<ie( j:jv_obj	a2 k:jv_okey	abi l:jv_oval	abi Y:jv_oset	aj0gk Y:jv_oset	aj1hl Y:jv_aset	afij +i1 ) Y:jv_list_push	acf 0
+
+3-jb_from_entries"a d:jv_tag	ab ?Dd5.:je_err	a\b"from_entries requires array" e:jv_alen	ab f:jv_list_new	a+Se1	4 g:jv_str	a\b"key" h:jv_str	a\b"value" i:jv_str	a\b"name" j:jv_str	a\b"Key" k:jv_str	a\b"Name" l:jv_str	a\b"Value" m0 W<me( n:jv_aget	abm o:jv_tag	an ?Do6.:je_err	a\b"from_entries element must be object" p:jv_oget	ang ?!p p:jv_oget	ani ?!p p:jv_oget	anj ?!p p:jv_oget	ank ?!p.:je_err	a\b"from_entries missing key" q:jv_oget	anh ?!q q:jv_oget	anl ?!q q8 Y:jv_list_push	afp Y:jv_list_push	afq +m1 ) r:jv_pairs_to_obj	af Y:jv_list_push	acr 0
+
+5-jb_with_entries"a ?Dc1.:je_err	a\b"with_entries expects 1 arg" f:jv_list_new	a4 g:jb_to_entries	adf ?g.1 h:jv_list_get	af0 i:jv_list_new	a4 j:jb_map	abchi ?j.1 k:jv_list_get	ai0 :jb_from_entries	ake
+
+# --- Generators: range, any, all, first, last, nth, limit, isempty ---
+5-jb_range"a ?O!c>c3.:je_err	a\b"range expects 1..3 args" f\Fd0 g\Fd0 h\Fd1 ?Ec1( i:jv_list_get	ab0 j:jv_list_new	a4 k:je_eval	aidj ?k.1 l:jv_list_get	aj0 g:jv_num_bits	al ) ?>c1( i:jv_list_get	ab0 j:jv_list_new	a4 k:je_eval	aidj ?k.1 l:jv_list_get	aj0 f:jv_num_bits	al m:jv_list_get	ab1 n:jv_list_new	a4 o:je_eval	amdn ?o.1 p:jv_list_get	an0 g:jv_num_bits	ap ?Ec3( q:jv_list_get	ab2 r:jv_list_new	a4 s:je_eval	aqdr ?s.1 t:jv_list_get	ar0 h:jv_num_bits	at ) ) ?E&h9223372036854775807	0.0 u\F>h\Fd0 v0 W1( ?u( ?!\F<fg' ) ?!u( ?!\F>fg' ) w:jv_num	af Y:jv_list_push	aew f\F+fh +v1 ?>v1000000' ) 0
+
+6-jb_any_all"a ?!c( g:jv_tag	ad ?Dg5.:je_err	a\b"any/all requires array" h:jv_alen	ad i0 W<ih( j:jv_aget	adi k:jv_truthy	aj ?f( ?!k( Y:jv_list_push	ae24 .0 ) ) ?!f( ?k( Y:jv_list_push	ae40 .0 ) ) +i1 ) Y:jv_list_push	ae다f40	24 .0 ) ?Ec1( g:jv_tag	ad ?Dg5.:je_err	a\b"any/all(f) requires array" h:jv_list_get	ab0 i:jv_alen	ad j0 W<ji( k:jv_aget	adj l:jv_list_new	a4 m:je_eval	ahkl ?m.1 n:jv_list_len	al o0 W<on( p:jv_list_get	alo q:jv_truthy	ap ?f( ?!q( Y:jv_list_push	ae24 .0 ) ) ?!f( ?q( Y:jv_list_push	ae40 .0 ) ) +o1 ) +j1 ) Y:jv_list_push	ae다f40	24 .0 ) g:jv_list_get	ab0 h:jv_list_get	ab1 i:jv_list_new	a8 j:je_eval	agdi ?j.1 k:jv_list_len	ai l0 W<lk( m:jv_list_get	ail n:jv_list_new	a4 o:je_eval	ahmn ?o.1 p:jv_list_len	an q0 W<qp( r:jv_list_get	anq s:jv_truthy	ar ?f( ?!s( Y:jv_list_push	ae24 .0 ) ) ?!f( ?s( Y:jv_list_push	ae40 .0 ) ) +q1 ) +l1 ) Y:jv_list_push	ae다f40	24 0
+
+6-jb_first_last"a ?!c( g:jv_tag	ad ?Dg5.:je_err	a\b"first/last requires array" h:jv_alen	ad ?!h( Y:jv_list_push	ae8 .0 ) i:jv_aget	ad다f-h1	0 Y:jv_list_push	aei .0 ) g:jv_list_get	ab0 h:jv_list_new	a8 i:je_eval	agdh ?i.1 j:jv_list_len	ah ?!j.0 k:jv_list_get	ah다f-j1	0 Y:jv_list_push	aek 0
+
+5-jb_nth"a ?O!c>c2.:je_err	a\b"nth expects 1 or 2 args" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_get	ag0 j:jv_num_bits	ai k\FIj ?Ec1( l:jv_tag	ad ?Dl5.:je_err	a\b"nth(n) requires array" m:jv_alen	ad ?OGkmTk63( Y:jv_list_push	ae8 .0 ) n:jv_aget	adk Y:jv_list_push	aen .0 ) l:jv_list_get	ab1 m:jv_list_new	a8 n:je_eval	aldm ?n.1 o:jv_list_len	am ?A<ko!Tk63( p:jv_list_get	amk Y:jv_list_push	aep ) 0
+
+5-jb_limit"a ?Dc2.:je_err	a\b"limit expects 2 args" f:jv_list_get	ab0 g:jv_list_get	ab1 h:jv_list_new	a4 i:je_eval	afdh ?i.1 j:jv_list_get	ah0 k:jv_num_bits	aj l\FIk ?Tl63.0 m:jv_list_new	a8 n:je_eval	agdm ?n.1 o:jv_list_len	am p다<lolo q0 W<qp( r:jv_list_get	amq Y:jv_list_push	aer +q1 ) 0
+
+5-jb_isempty"a ?Dc1.:je_err	a\b"isempty expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_len	ag Y:jv_list_push	ae다i24	40 0
+
+# --- indices, index, rindex, transpose ---
+6-jb_indices_fn"a ?Dc1.:je_err	a\b"indices/index/rindex expects 1 arg" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_len	ah k0 W<kj( l:jv_list_get	ahk m:jb_indices_val	adl ?Ef0( Y:jv_list_push	aem ) ?!Ef0( n:jv_alen	am ?!n( Y:jv_list_push	ae8 ) ?n( o:jv_aget	am다Ef1	0-n1 Y:jv_list_push	aeo ) ) +k1 ) 0
+
+3-jb_indices_val"a d:jv_tag	ab e:jv_tag	ac f:jv_list_new	a8 ?AEd4Ee4( g:jv_slen	ab h:jv_slen	ac ?!h.:jv_arr	a0 i0 W<i+-gh1( j1 k0 W<kh( l:jv_sbyte	ab+ik m:jv_sbyte	ack ?Dlm( j0 ' ) +k1 ) ?j( n:jv_u64	ai Y:jv_list_push	afn ) +i1 ) .:jv_list_to_arr	af ) ?Ed5( g:jv_alen	ab ?Ee5( h:jv_alen	ac ?!h.:jv_arr	a0 i0 W<i+-gh1( j1 k0 W<kh( l:jv_aget	ab+ik m:jv_aget	ack n:jv_cmp	alm ?n( j0 ' ) +k1 ) ?j( o:jv_u64	ai Y:jv_list_push	afo ) +i1 ) .:jv_list_to_arr	af ) i0 W<ig( j:jv_aget	abi k:jv_cmp	ajc ?!k( l:jv_u64	ai Y:jv_list_push	afl ) +i1 ) .:jv_list_to_arr	af ) :jv_arr	a0
+
+3-jb_transpose"a d:jv_tag	ab ?Dd5.:je_err	a\b"transpose requires array" e:jv_alen	ab ?!e( f:jv_arr	a0 Y:jv_list_push	acf .0 ) f0 g0 W<ge( h:jv_aget	abg i:jv_tag	ah ?Di5.:je_err	a\b"transpose elements must be arrays" j:jv_alen	ah ?>jf fj +g1 ) k:jv_arr	af g0 W<gf( l:jv_arr	ae h0 W<he( i:jv_aget	abh j:jv_alen	ai m8 ?<gj m:jv_aget	aig Y:jv_aset	alhm +h1 ) Y:jv_aset	akgl +g1 ) Y:jv_list_push	ack 0
+
+# --- Path builtins: del, path, getpath, setpath, delpaths, paths, leaf_paths ---
+5-jb_del"a ?Dc1.:je_err	a\b"del expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a8 h:je_paths_of	afdg ?h.1 i:jv_list_len	ag jd ki W>k0( -k1 l:jv_list_get	agk j:je_delpath	ajl ) Y:jv_list_push	aej 0
+
+5-jb_path"a ?Dc1.:je_err	a\b"path expects 1 arg" f:jv_list_get	ab0 :je_paths_of	afde
+
+5-jb_getpath_fn"a ?Dc1.:je_err	a\b"getpath expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_len	ag j0 W<ji( k:jv_list_get	agj l:je_getpath	adk Y:jv_list_push	ael +j1 ) 0
+
+5-jb_setpath_fn"a ?Dc2.:je_err	a\b"setpath expects 2 args" f:jv_list_get	ab0 g:jv_list_get	ab1 h:jv_list_new	a4 i:jv_list_new	a4 j:je_eval	afdh ?j.1 k:je_eval	agdi ?k.1 l:jv_list_get	ah0 m:jv_list_get	ai0 n:je_setpath	adlm ?!n.1 Y:jv_list_push	aen 0
+
+5-jb_delpaths_fn"a ?Dc1.:je_err	a\b"delpaths expects 1 arg" f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_get	ag0 j:jv_alen	ai kd lj W>l0( -l1 m:jv_aget	ail k:je_delpath	akm ) Y:jv_list_push	aek 0
+
+5-jb_paths_fn"a f:jv_arr	a0 g0 ?c g:jv_list_get	ab0 :jb_paths_rec	adfge0
+3-jb_leaf_paths"a d:jv_arr	a0 :jb_paths_rec	abd0c1
+
+6-jb_paths_rec"a g:jv_tag	ab ?Eg5( h:jv_alen	ab i0 W<ih( j:jv_u64	ai k:je_path_append	acj l:jv_aget	abi Y:jb_paths_emit	alkdef Y:jb_paths_rec	alkdef +i1 ) .0 ) ?Eg6( h:jv_olen	ab i0 W<ih( j:jv_okey	abi k:je_path_append	acj l:jv_oval	abi Y:jb_paths_emit	alkdef Y:jb_paths_rec	alkdef +i1 ) .0 ) 0
+
+6-jb_paths_emit"a ?f( g:jv_tag	ab ?<g5 Y:jv_list_push	aec .0 ) ?!d( Y:jv_list_push	aec .0 ) g:jv_list_new	a4 h:je_eval	adbg ?h.0 i:jv_list_len	ag ?i( j:jv_list_get	ag0 k:jv_truthy	aj ?k Y:jv_list_push	aec ) 0
+
+# --- recurse, walk, while, until, error ---
+5-jb_recurse_fn"a ?!c.:je_recurse	ade f:jv_list_get	ab0 g0 ?>c1 g:jv_list_get	ab1 :jb_recurse_custom	adfge
+
+5-jb_recurse_custom"a Y:jv_list_push	aeb f:jv_list_new	a8 g:je_eval	acbf ?g( \Q8a40	0 .0 ) h:jv_list_len	af i0 W<ih( j:jv_list_get	afi k1 ?d( l:jv_list_new	a4 m:je_eval	adjl ?m.0 n:jv_list_len	al k0 ?n( o:jv_list_get	al0 k:jv_truthy	ao ) ) ?k Y:jb_recurse_custom	ajcde +i1 ) 0
+
+5-jb_walk_fn"a ?Dc1.:je_err	a\b"walk expects 1 arg" f:jv_list_get	ab0 :jb_walk_rec	adfe
+4-jb_walk_rec"a e:jv_tag	ab ?Ee5( f:jv_alen	ab g:jv_list_new	a+f4 h0 W<hf( i:jv_aget	abh j:jv_list_new	a4 k:jb_walk_rec	aicj ?k.1 l:jv_list_len	aj m0 W<ml( n:jv_list_get	ajm Y:jv_list_push	agn +m1 ) +h1 ) o:jv_list_to_arr	ag .:je_eval	acod ) ?Ee6( f:jv_olen	ab g:jv_list_new	a+Sf1	4 h0 W<hf( i:jv_okey	abh j:jv_oval	abh k:jv_list_new	a4 l:jb_walk_rec	ajck ?l.1 m:jv_list_len	ak ?m( n:jv_list_get	ak0 Y:jv_list_push	agi Y:jv_list_push	agn ) +h1 ) o:jv_pairs_to_obj	ag .:je_eval	acod ) :je_eval	acbd
+
+6-jb_while_until"a ?Dc2.:je_err	a\b"while/until expects 2 args" g:jv_list_get	ab0 h:jv_list_get	ab1 id j0 W1( k:jv_list_new	a4 l:je_eval	agik ?l.1 m:jv_list_len	ak n0 ?m( o:jv_list_get	ak0 n:jv_truthy	ao ) ?f( ?n( Y:jv_list_push	aei .0 ) ) ?!f( ?!n.0 Y:jv_list_push	aei ) p:jv_list_new	a4 q:je_eval	ahip ?q.1 r:jv_list_len	ap ?!r.0 i:jv_list_get	ap0 +j1 ?>j100000' ) 0
+
+5-jb_error_fn"a ?!c.:je_err_val	ad f:jv_list_get	ab0 g:jv_list_new	a4 h:je_eval	afdg ?h.1 i:jv_list_len	ag ?!i.:je_err_val	a8 j:jv_list_get	ag0 :je_err_val	aj
+
+# --- Math (hardware SSE2 f64) ---
+4-jb_math1"a e:jv_tag	ab ?De3.:je_err	a\b"math requires number" f:jv_num_bits	ab ?Ed4( g:jv_num	a&f9223372036854775807 Y:jv_list_push	acg .0 ) ?Ed5( g:jv_num	a\F^f Y:jv_list_push	acg .0 ) g\FIf h\Fig ?Ed3( i:jv_num	ah Y:jv_list_push	aci .0 ) ?Ed0( ?\F<fh h\F-h\Fd1 i:jv_num	ah Y:jv_list_push	aci .0 ) ?Ed1( ?\F>fh h\F+h\Fd1 i:jv_num	ah Y:jv_list_push	aci .0 ) ?Ed2( i\F-fh ?\F<f\Fd0( ?\F<i\Fd-0.5 h\F-h\Fd1 ) ?!\F<f\Fd0( ?!\F<i\Fd0.5 h\F+h\Fd1 ) j:jv_num	ah Y:jv_list_push	acj .0 ) 0
+
+4-jb_is_special"a e:jv_tag	ab ?De3( Y:jv_list_push	ac24 .0 ) f:jv_num_bits	ab g&f9223372036854775807 ?Ed0( Y:jv_list_push	ac다>g9218868437227405312	40	24 .0 ) ?Ed1( Y:jv_list_push	ac다Eg9218868437227405312	40	24 .0 ) Y:jv_list_push	ac다<g9218868437227405312	40	24 0
+
+5-jb_pow"a ?Dc2.:je_err	a\b"pow expects 2 args" f:jv_list_get	ab0 g:jv_list_get	ab1 h:jv_list_new	a4 i:jv_list_new	a4 j:je_eval	afdh ?j.1 k:je_eval	agdi ?k.1 l:jv_list_get	ah0 m:jv_list_get	ai0 n:jv_num_bits	al o:jv_num_bits	am p\FIo q\Fd1 r0 ?Tp63( r1 p-0p ) sn Wp( ?&p1 q\F*qs s\F*ss pTp1 ) ?r q\F/\Fd1q t:jv_num	aq Y:jv_list_push	aet 0
+
+# --- Regex Builtins: test, match, scan, sub, gsub, splits ---
+5-jb_re_flags"a ?<c2.0 f:jv_list_get	ab1 g:jv_list_new	a4 h:je_eval	afdg ?h.0 i:jv_list_len	ag ?!i.0 j:jv_list_get	ag0 k:jv_slen	aj l0 m0 W<mk( n:jv_sbyte	ajm ?En105 |l1 ?En115 |l2 ?En103 |l4 +m1 ) l
+
+5-jb_re_test"a ?O!c>c2.:je_err	a\b"test expects 1 or 2 args" f:jv_tag	ad ?Df4.:je_err	a\b"test requires string" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_get	ah0 k:jb_re_flags	abcd0 l\B8a0 m\!l\B8a16 n\B8m+j8 o\B8m+d8 pM16 q:jr_search	Vm+j16+j+16nVm+d16+d+16o0kp Y:jv_list_push	ae다q40	24 0
+
+5-jb_re_match"a ?O!c>c2.:je_err	a\b"match expects 1 or 2 args" f:jv_tag	ad ?Df4.:je_err	a\b"match requires string" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_get	ah0 k:jb_re_flags	abcd0 l\B8a0 m\!l\B8a16 n\B8m+j8 o\B8m+d8 pM16 q:jr_search	Vm+j16+j+16nVm+d16+d+16o0kp ?!q.0 r\B8p0 s\B8p8 t:jv_str	aVm++d16r++d16s u:jv_obj	a4 v:jv_str	a\b"offset" w:jv_str	a\b"length" x:jv_str	a\b"string" y:jv_str	a\b"captures" z:jv_u64	ar $26:jv_u64	a-sr $27:jv_arr	a0 Y:jv_oset	au0vz Y:jv_oset	au1w$26 Y:jv_oset	au2xt Y:jv_oset	au3y$27 Y:jv_list_push	aeu 0
+
+5-jb_re_scan"a ?O!c>c2.:je_err	a\b"scan expects 1 or 2 args" f:jv_tag	ad ?Df4.:je_err	a\b"scan requires string" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_get	ah0 k:jb_re_flags	abcd0 l\B8a0 m\!l\B8a16 n\B8m+j8 o\B8m+d8 pM16 q0 W<q+o1( r:jr_search	Vm+j16+j+16nVm+d16+d+16oqkp ?!r' s\B8p0 t\B8p8 u:jv_str	aVm++d16s++d16t Y:jv_list_push	aeu q다>tst+s1 ) 0
+
+6-jb_re_sub"a ?O<c2>c3.:je_err	a\b"sub/gsub expects 2 or 3 args" g:jv_tag	ad ?Dg4.:je_err	a\b"sub/gsub requires string" h:jv_list_get	ab0 i:jv_list_get	ab1 j:jv_list_new	a4 k:je_eval	ahdj ?k.1 l:jv_list_get	aj0 m0 ?Ec3( n:jv_list_get	ab2 o:jv_list_new	a4 p:je_eval	ando ?p.1 q:jv_list_get	ao0 r:jv_slen	aq s0 W<sr( t:jv_sbyte	aqs ?Et105 |m1 ?Et115 |m2 +s1 ) ) n:jv_list_new	a4 o:je_eval	aidn ?o.1 p:jv_list_get	an0 q\B8a0 r\!q\B8a16 s\B8r+l8 t\B8r+d8 uM16 v:jv_str	a\b"" w0 x0 W<w+t1( y:jr_search	Vr+l16+l+16sVr+d16+d+16twmu ?!y' z:jv_str	aVr++d16w++d16\B8u0 v:je_str_cat	avz v:je_str_cat	avp $26\B8u8 w다>$26\B8u0$26+\B8u0	1 +x1 ?!f' ) y:jv_str	aVr++d16w++d16t v:je_str_cat	avy Y:jv_list_push	aev 0
+
+5-jb_re_splits"a ?O!c>c2.:je_err	a\b"splits expects 1 or 2 args" f:jv_tag	ad ?Df4.:je_err	a\b"splits requires string" g:jv_list_get	ab0 h:jv_list_new	a4 i:je_eval	agdh ?i.1 j:jv_list_get	ah0 k:jb_re_flags	abcd0 l\B8a0 m\!l\B8a16 n\B8m+j8 o\B8m+d8 pM16 q0 W<q+o1( r:jr_search	Vm+j16+j+16nVm+d16+d+16oqkp ?!r' s\B8p0 t\B8p8 u:jv_str	aVm++d16q++d16s Y:jv_list_push	aeu q다>tst+s1 ) r:jv_str	aVm++d16q++d16o Y:jv_list_push	aer 0
+
+# --- Formatters: @text, @json, @html, @uri, @csv, @tsv, @sh, @base64, @base64d ---
+4-jb_format_one"a e:jv_seq_lit	ab\b"text" ?e( f:jb_tostring_val	ac Y:jv_list_push	adf .0 ) e:jv_seq_lit	ab\b"json" ?e( f:jb_tojson_val	ac Y:jv_list_push	adf .0 ) e:jv_seq_lit	ab\b"html" ?e.:jb_fmt_html	acd e:jv_seq_lit	ab\b"uri" ?e.:jb_fmt_uri	acd e:jv_seq_lit	ab\b"csv" ?e.:jb_fmt_csv	acd e:jv_seq_lit	ab\b"tsv" ?e.:jb_fmt_tsv	acd e:jv_seq_lit	ab\b"sh" ?e.:jb_fmt_sh	acd e:jv_seq_lit	ab\b"base64" ?e.:jb_fmt_b64	acd e:jv_seq_lit	ab\b"base64d" ?e.:jb_fmt_b64d	acd :je_err	a\b"unknown format"
+
+3-jb_fmt_html"a d:jb_tostring_val	ab e:jv_slen	ad f:m0	+*e6	16 ?!f.1 g\!f+*e6	16 h0 i0 W<ie( j:jv_sbyte	adi ?Ej60( \Q4gh\s"&lt;" +h4 +i1 ` ) ?Ej62( \Q4gh\s"&gt;" +h4 +i1 ` ) ?Ej38( \Q4gh\s"&amp" Xg+h4	59 +h5 +i1 ` ) ?Ej34( \Q4gh\s"&quo" \Q2g+h4\s"t;" +h6 +i1 ` ) ?Ej39( \Q4gh\s"&apo" \Q2g+h4\s"s;" +h6 +i1 ` ) Xghj +h1 +i1 ) k:jv_str	aVg0h Y:m1	f+*e6	16 Y:jv_list_push	ack 0
+
+3-jb_fmt_uri"a d:jb_tostring_val	ab e:jv_slen	ad f:m0	+*e3	16 ?!f.1 g\!f+*e3	16 h\b"0123456789ABCDEF" i0 j0 W<je( k:jv_sbyte	adj ?OOOOOOAGk65Lk90AGk97Lk122AGk48Lk57Ek45Ek46Ek95Ek126( Xgik +i1 +j1 ` ) Xgi37 Xg+i1BhTk4 Xg+i2Bh&k15 +i3 +j1 ) l:jv_str	aVg0i Y:m1	f+*e3	16 Y:jv_list_push	acl 0
+
+3-jb_fmt_csv"a d:jv_tag	ab ?Dd5.:je_err	a\b"@csv requires array" e:jv_alen	ab f:jv_str	a\b"" g0 W<ge( ?g( h:jv_str	a\b"," f:je_str_cat	afh ) i:jv_aget	abg j:jv_tag	ai ?Ej4( k:jv_slen	ai l:m0	+*k2	16 m\!l+*k2	16 Xm0	34 n1 o0 W<ok( p:jv_sbyte	aio ?Ep34( Xmn34 +n1 ) Xmnp +n1 +o1 ) Xmn34 +n1 q:jv_str	aVm0n Y:m1	l+*k2	16 f:je_str_cat	afq ) ?A!Ej0!Ej4( q:jb_tojson_val	ai f:je_str_cat	afq ) +g1 ) Y:jv_list_push	acf 0
+
+3-jb_fmt_tsv"a d:jv_tag	ab ?Dd5.:je_err	a\b"@tsv requires array" e:jv_alen	ab f:jv_str	a\b"" g0 W<ge( ?g( h:jv_str	a\b"\t" f:je_str_cat	afh ) i:jv_aget	abg j:jv_tag	ai ?j( k:jb_tostring_val	ai f:je_str_cat	afk ) +g1 ) Y:jv_list_push	acf 0
+
+3-jb_fmt_sh"a d:jb_tostring_val	ab e:jv_slen	ad f:m0	+*e4	16 ?!f.1 g\!f+*e4	16 Xg0	39 h1 i0 W<ie( j:jv_sbyte	adi ?Ej39( \Q4gh\s"'\\''" +h4 +i1 ` ) Xghj +h1 +i1 ) Xgh39 +h1 k:jv_str	aVg0h Y:m1	f+*e4	16 Y:jv_list_push	ack 0
+
+3-jb_fmt_b64"a d:jb_tostring_val	ab e:jv_slen	ad f\b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/" g*/+e2	3	4 h:jv_str_raw	ag ?!h.1 i\B8a0 j\!i\B8a16 k0 l0 W<ke( m:jv_sbyte	adk n0 ?<+k1e n:jv_sbyte	ad+k1 o0 ?<+k2e o:jv_sbyte	ad+k2 p||Sm16Sn8o Xj++h16lBfTp18 Xj++h+16l1Bf&Tp12	63 Xj++h+16l2다<+k1eBf&Tp6	63	61 Xj++h+16l3다<+k2eBf&p63	61 +k3 +l4 ) Y:jv_list_push	ach 0
+
+1-jb_b64v ?AGa65La90.-a65 ?AGa97La122.-a71 ?AGa48La57.+a4 ?Ea43.62 ?Ea47.63 255
+3-jb_fmt_b64d"a d:jv_tag	ab ?Dd4.:je_err	a\b"@base64d requires string" e:jv_slen	ab f:m0	+e16 ?!f.1 g\!f+e16 h0 i0 j0 k0 W<ke( l:jv_sbyte	abk ?El61' m:jb_b64v	l ?Dm255( i|Si6m +j6 ?Gj8( -j8 Xgh&Tij255 +h1 ) ) +k1 ) n:jv_str	aVg0h Y:m1	f+e16 Y:jv_list_push	acn 0

@@ -1,0 +1,26 @@
+# jq-regex.h0: Pure-H0 Backtracking Regex Engine (Zero Oniguruma)
+# Supports: . ^ $ * + ? | (...) [a-z] [^...] \d \D \w \W \s \S escapes, flag i (bit 0) & s (bit 1)
+
+1-jr_lower ?AGa65La90.+a32 a
+3-jr_ceq ?&c1( d:jr_lower	a e:jr_lower	b .Ede ) Eab
+1-jr_is_d AGa48La57
+1-jr_is_w OOOAGa65La90AGa97La122AGa48La57Ea95
+1-jr_is_s OOOEa32Ea9Ea10Ea13
+
+# Match single atom at pat[c] against text[d] with flags e -> 1/0
+5-jr_atom'ab ?GdZb.0 fBbd gBac ?Eg46( ?&e2.1 .Df10 ) ?Eg92( ?G+c1Za.0 hBa+c1 ?Eh100.:jr_is_d	f ?Eh68.!:jr_is_d	f ?Eh119.:jr_is_w	f ?Eh87.!:jr_is_w	f ?Eh115.:jr_is_s	f ?Eh83.!:jr_is_s	f ?Eh110.Ef10 ?Eh116.Ef9 ?Eh114.Ef13 .:jr_ceq	fhe ) ?Eg91( h+c1 i0 ?A<hZaEBah94( i1 +h1 ) j0 W<hZa( kBah ?Ek93' ?A<+h2ZaEBa+h1	45( lBa+h2 m:jr_lower	f ?&e1( n:jr_lower	k o:jr_lower	l ?AGmnLmo j1 ) ?!&e1( ?AGfkLfl j1 ) +h3 ` ) ?Ek92( +h1 ?<hZa( lBah ?El100( ?:jr_is_d	f j1 ) ?El119( ?:jr_is_w	f j1 ) ?El115( ?:jr_is_s	f j1 ) ?A!El100A!El119!El115( ?:jr_ceq	fle j1 ) +h1 ) ` ) ?:jr_ceq	fke j1 +h1 ) .^ji ) :jr_ceq	fge
+
+# Advance past one atom in pattern 'a at pos b -> next pos
+2-jr_next_atom'a ?GbZa.b cBab ?Ec92( ?<+b1Za.+b2 .+b1 ) ?Ec91( +b1 ?A<bZaEBab94 +b1 ?A<bZaEBab93 +b1 W<bZa( dBab ?Ed93.+b1 ?Ed92( +b2 ` ) +b1 ) .b ) ?Ec40( d1 +b1 W<bZa( eBab ?Ee92( +b2 ` ) ?Ee40 +d1 ?Ee41( -d1 ?!d.+b1 ) +b1 ) .b ) +b1
+
+# Recursive matcher: match pat[c..d] against text[e..] with flags f, depth g -> end offset or 수
+7-jr_match_here'ab ?>g256.수 ?Gcd.e hBac ?Eh94( ?e.수 .:jr_match_here	ab+c1def+g1 ) ?Eh36( ?DeZb.수 .:jr_match_here	ab+c1def+g1 ) ?Eh40( i:jr_next_atom	ac j-i1 k0 ?<id( lBai ?OOEl42El43El63 kl ) ?k( m+i1 ?Ek63( n:jr_match_group	ab+c1jemf+g1 ?Dn수.n .:jr_match_here	abmdef+g1 ) ?Ek42( n:jr_match_group	ab+c1jemf+g1 ?Dn수( o:jr_match_here	abcndf+g1 ?Do수.o ) .:jr_match_here	abmdef+g1 ) ?Ek43( n:jr_match_group	ab+c1jemf+g1 ?En수.수 o:jr_match_here	abcndf+g1 ?Do수.o .:jr_match_here	abmdef+g1 ) ) .:jr_match_group	ab+c1jeif+g1 ) i:jr_next_atom	ac j0 ?<id( kBai ?OOEk42Ek43Ek63 jk ) ?j( k+i1 ?Ej63( ?:jr_atom	abcef( l:jr_match_here	abkd+e1f+g1 ?Dl수.l ) .:jr_match_here	abkdef+g1 ) ?Ej42( ?:jr_atom	abcef( l:jr_match_here	abcd+e1f+g1 ?Dl수.l ) .:jr_match_here	abkdef+g1 ) ?Ej43( ?!:jr_atom	abcef.수 l:jr_match_here	abcd+e1f+g1 ?Dl수.l .:jr_match_here	abkd+e1f+g1 ) ) ?!:jr_atom	abcef.수 :jr_match_here	abid+e1f+g1
+
+# Match parenthesized group pat[c..d] with alternation '|' then continue at pat[f..e] (text pos g, flags h? -> 8 args: pat 'a, text 'b, gs c, ge d, ti e, cont f, fl g, dep h)
+8-jr_match_group'ab i0 jc W1( ?Gjd' lBaj ?El92( +j2 ` ) ?El40( +i1 +j1 ` ) ?El41( -i1 +j1 ` ) ?A!iEl124( m:jr_match_here	abcjegh ?Dm수( n:jr_match_here	abfZamg+h1 ?Dn수.n ) c+j1 +j1 ` ) +j1 ) m:jr_match_here	abcdegh ?Dm수( :jr_match_here	abfZamg+h1 ) 수
+
+# Top-level search: find first match of pat 'a in text 'b from pos c with flags d; writes [start,end] to "e
+5-jr_search'ab"e fc W<f+Zb1( g:jr_match_alt	ab0Zafd0 ?Dg수( \Q8e0f \Q8e8g .1 ) +f1 ) 0
+
+# Match top-level alternation pat[c..d] at text[e] with flags f, depth g
+7-jr_match_alt'ab h0 ic W<id( jBai ?Ej92( +i2 ` ) ?Ej40( +h1 +i1 ` ) ?Ej41( -h1 +i1 ` ) ?A!hEj124( k:jr_match_here	abciefg ?Dk수.k c+i1 +i1 ` ) +i1 ) :jr_match_here	abcdefg

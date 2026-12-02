@@ -1,0 +1,88 @@
+# jq-val.h0: Arena-backed JSON Value Engine, Multi-Doc Parser, Ordering, and Pretty/Compact Printer
+# State layout (ctx "a, 128 bytes):
+#   0: arena_ptr (u64)   8: arena_used (u64)  16: arena_cap (u64)
+#  24: ast_ptr (u64)    32: ast_used (u64)    40: err_val (u64)
+#  48: flags (u64)      56: out_ptr (u64)     64: out_used (u64)
+#  72: env_head (u64)   80: eval_depth (u64)  88: last_out (u64)
+#  96: out_count (u64) 104: in_ptr (u64)     112: in_len (u64)
+# 120: in_pos (u64)
+#
+# Value handles (byte offset into arena_ptr):
+#   0 = empty/none, 8 = null (tag 0), 24 = false (tag 1), 40 = true (tag 2)
+#   tag 3 = number: [v+0]=3, [v+8]=f64_bits
+#   tag 4 = string: [v+0]=4, [v+8]=len, [v+16..]=utf8 bytes
+#   tag 5 = array:  [v+0]=5, [v+8]=len, [v+16]=items_off (u64[len])
+#   tag 6 = object: [v+0]=6, [v+8]=len, [v+16]=pairs_off ((k,v)[len])
+
+1-jv_init"a b:m0	67108864 ?!b.0 c:m0	4194304 ?!c( Y:m1	b67108864 .0 ) d:m0	65536 ?!d( Y:m1	b67108864 Y:m1	c4194304 .0 ) \Q8a0b \Q8a8	64 \Q8a16	67108864 \Q8a24c \Q8a32	8 \Q8a40	0 \Q8a48	131072 \Q8a56d \Q8a64	0 \Q8a72	0 \Q8a80	0 \Q8a88	0 \Q8a96	0 \Q8a104	0 \Q8a112	0 \Q8a120	0 e\!b64 \Q8e8	0 \Q8e24	1 \Q8e40	2 1
+1-jv_free"a b\B8a0 ?b Y:m1	b\B8a16 c\B8a24 ?c Y:m1	c4194304 d\B8a56 ?d Y:m1	d65536 0
+
+2-jv_alloc"a c&+b7~7 d\B8a8 e\B8a16 ?>+dce.0 \Q8a8+dc d
+2-jv_r8"a c\B8a0 d\!c\B8a16 \B8db
+3-jv_w8"a d\B8a0 e\!d\B8a16 \Q8ebc 0
+2-jv_tag"a ?!b.0 :jv_r8	ab
+
+2-jv_num"a c:jv_alloc	a16 ?!c.0 d\B8a0 e\!d\B8a16 \Q8ec3 \Q8e+c8b c
+2-jv_i64"a :jv_num	a\Fib
+2-jv_u64"a :jv_num	a\Fub
+2-jv_num_bits"a :jv_r8	a+b8
+
+2-jv_str'b"a c:jv_alloc	a+16Zb ?!c.0 d\B8a0 e\!d\B8a16 \Q8ec4 \Q8e+c8Zb f0 W<fZb( Xe+c+16fBbf +f1 ) c
+2-jv_str_raw"a c:jv_alloc	a+16b ?!c.0 d\B8a0 e\!d\B8a16 \Q8ec4 \Q8e+c8b c
+2-jv_slen"a :jv_r8	a+b8
+3-jv_sbyte"a d\B8a0 e\!d\B8a16 Be++b16c
+3-jv_scmp"a d\B8a0 e\!d\B8a16 f\B8e+b8 g\B8e+c8 h다<fgfg i0 W<ih( jBe++b16i kBe++c16i ?Djk.다<jk1	2 +i1 ) ?Efg.0 다<fg1	2
+3-jv_seq_lit'c"a d\B8a0 e\!d\B8a16 f\B8e+b8 ?DfZc.0 g0 W<gf( ?DBe++b16gBcg.0 +g1 ) 1
+
+2-jv_arr"a c:jv_alloc	a24 ?!c.0 d0 ?b( d:jv_alloc	a*b8 ?!d.0 ) e\B8a0 f\!e\B8a16 \Q8fc5 \Q8f+c8b \Q8f+c16d c
+2-jv_alen"a :jv_r8	a+b8
+3-jv_aget"a d\B8a0 e\!d\B8a16 f\B8e+b16 \B8e+f*c8
+4-jv_aset"a e\B8a0 f\!e\B8a16 g\B8f+b16 \Q8f+g*c8d 0
+
+2-jv_obj"a c:jv_alloc	a24 ?!c.0 d0 ?b( d:jv_alloc	a*b16 ?!d.0 ) e\B8a0 f\!e\B8a16 \Q8fc6 \Q8f+c8b \Q8f+c16d c
+2-jv_olen"a :jv_r8	a+b8
+3-jv_okey"a d\B8a0 e\!d\B8a16 f\B8e+b16 \B8e+f*c16
+3-jv_oval"a d\B8a0 e\!d\B8a16 f\B8e+b16 \B8e++f*c16	8
+5-jv_oset"a f\B8a0 g\!f\B8a16 h\B8g+b16 \Q8g+h*c16d \Q8g++h*c16	8e 0
+3-jv_oget"a d:jv_olen	ab e0 W<ed( f:jv_okey	abe g:jv_scmp	afc ?!g.:jv_oval	abe +e1 ) 0
+
+2-jv_list_new"a c:jv_alloc	a24 ?!c.0 d다<b8	8b e:jv_alloc	a*d8 ?!e.0 f\B8a0 g\!f\B8a16 \Q8gc0 \Q8g+c8d \Q8g+c16e c
+3-jv_list_push"a d\B8a0 e\!d\B8a16 f\B8eb g\B8e+b8 h\B8e+b16 ?Gfg( iSg1 j:jv_alloc	a*i8 ?!j.0 k0 W<kf( \Q8e+j*k8\B8e+h*k8 +k1 ) \Q8e+b8i \Q8e+b16j hj ) \Q8e+h*f8c \Q8eb+f1 1
+2-jv_list_len"a :jv_r8	ab
+3-jv_list_get"a d\B8a0 e\!d\B8a16 f\B8e+b16 \B8e+f*c8
+4-jv_list_set"a e\B8a0 f\!e\B8a16 g\B8f+b16 \Q8f+g*c8d 0
+2-jv_list_to_arr"a c:jv_list_len	ab d:jv_arr	ac ?!d.0 e0 W<ec( f:jv_list_get	abe Y:jv_aset	adef +e1 ) d
+
+2-jv_pairs_to_obj"a c:jv_list_len	ab cTc1 d:jv_list_new	a+c4 ?!d.0 e:jv_list_new	a+c4 ?!e.0 f0 W<fc( g:jv_list_get	abSf1 h:jv_list_get	ab+Sf1	1 i:jv_list_len	ad j0 k0 W<ji( l:jv_list_get	adj m:jv_scmp	agl ?!m( Y:jv_list_set	aejh k1 ' ) +j1 ) ?!k( Y:jv_list_push	adg Y:jv_list_push	aeh ) +f1 ) l:jv_list_len	ad m:jv_obj	al ?!m.0 n0 W<nl( o:jv_list_get	adn p:jv_list_get	aen Y:jv_oset	amnop +n1 ) m
+
+4-jv_obj_set"a e:jv_olen	ab f:jv_list_new	a+Se1	2 ?!f.0 g0 W<ge( h:jv_okey	abg i:jv_oval	abg Y:jv_list_push	afh Y:jv_list_push	afi +g1 ) Y:jv_list_push	afc Y:jv_list_push	afd :jv_pairs_to_obj	af
+3-jv_obj_del"a d:jv_olen	ab e:jv_list_new	a+Sd1	2 ?!e.0 f0 W<fd( g:jv_okey	abf h:jv_scmp	agc ?h( i:jv_oval	abf Y:jv_list_push	aeg Y:jv_list_push	aei ) +f1 ) :jv_pairs_to_obj	ae
+
+2-jv_truthy"a c:jv_tag	ab >c1
+2-jv_fcmp c&a9223372036854775807 d&b9223372036854775807 e>c9218868437227405312 f>d9218868437227405312 ?Aef.0 ?e.1 ?f.2 ?\F=ab.0 ?\F<ab.1 2
+
+3-jv_cmp"a ?Ebc.0 d:jv_tag	ab e:jv_tag	ac ?Dde.다<de1	2 ?<d3.0 ?Ed3( f:jv_num_bits	ab g:jv_num_bits	ac .:jv_fcmp	fg ) ?Ed4.:jv_scmp	abc ?Ed5( f:jv_alen	ab g:jv_alen	ac h다<fgfg i0 W<ih( j:jv_aget	abi k:jv_aget	aci l:jv_cmp	ajk ?l.l +i1 ) ?Efg.0 .다<fg1	2 ) f:jv_sort_obj	ab g:jv_sort_obj	ac h:jv_olen	af i:jv_olen	ag j다<hihi k0 W<kj( l:jv_okey	afk m:jv_okey	agk n:jv_scmp	alm ?n.n +k1 ) ?Dhi.다<hi1	2 k0 W<kj( l:jv_oval	afk m:jv_oval	agk n:jv_cmp	alm ?n.n +k1 ) 0
+
+2-jv_sort_obj"a c:jv_olen	ab ?<c2.b d:jv_obj	ac ?!d.0 e0 W<ec( f:jv_okey	abe g:jv_oval	abe Y:jv_oset	adefg +e1 ) f1 W<fc( g:jv_okey	adf h:jv_oval	adf if W>i0( j:jv_okey	ad-i1 k:jv_scmp	ajg ?Dk2' l:jv_oval	ad-i1 Y:jv_oset	adijl -i1 ) Y:jv_oset	adigh +f1 ) d
+
+3-jv_merge"a d:jv_olen	ab e:jv_olen	ac f:jv_list_new	a+S+de1	4 ?!f.0 g0 W<gd( h:jv_okey	abg i:jv_oval	abg j:jv_oget	ach ?j( k:jv_tag	ai l:jv_tag	aj ?AEk6El6( i:jv_merge	aij ) ?!AEk6El6 ij ) Y:jv_list_push	afh Y:jv_list_push	afi +g1 ) g0 W<ge( h:jv_okey	acg j:jv_oget	abh ?!j( k:jv_oval	acg Y:jv_list_push	afh Y:jv_list_push	afk ) +g1 ) :jv_pairs_to_obj	af
+
+# RFC-8259 JSON Parser into Value Arena
+4-jv_parse_doc'b"ad e:jq_ws	bc ?GeZb( \Q8d0e .0 ) :jv_parse_val	abed0
+
+5-jv_parse_val'b"ad ?>e256.0 f:jq_ws	bc ?GfZb.0 gBbf ?Eg110( ?O<-Zbf4D\B4bf\s"null".0 \Q8d0+f4 .8 ) ?Eg102( ?O<-Zbf5OD\B4bf\s"fals"DBb+f4	101.0 \Q8d0+f5 .24 ) ?Eg116( ?O<-Zbf4D\B4bf\s"true".0 \Q8d0+f4 .40 ) ?Eg34( h:j8	bf ?Eh수.0 i:jv_str_unesc	aVbfh ?!i.0 \Q8d0h .i ) ?Eg91( +f1 h:jv_list_new	a8 ?!h.0 f:jq_ws	bf ?GfZb.0 ?EBbf93( \Q8d0+f1 .:jv_list_to_arr	ah ) W1( i:jv_parse_val	abfd+e1 ?!i.0 Y:jv_list_push	ahi f:jq_ws	b\B8d0 ?GfZb.0 ?EBbf93( \Q8d0+f1 .:jv_list_to_arr	ah ) ?DBbf44.0 +f1 ) .0 ) ?Eg123( +f1 h:jv_list_new	a16 ?!h.0 f:jq_ws	bf ?GfZb.0 ?EBbf125( \Q8d0+f1 .:jv_pairs_to_obj	ah ) W1( f:jq_ws	bf ?OGfZbDBbf34.0 i:j8	bf ?Ei수.0 j:jv_str_unesc	aVbfi ?!j.0 f:jq_ws	bi ?OGfZbDBbf58.0 +f1 k:jv_parse_val	abfd+e1 ?!k.0 Y:jv_list_push	ahj Y:jv_list_push	ahk f:jq_ws	b\B8d0 ?GfZb.0 ?EBbf125( \Q8d0+f1 .:jv_pairs_to_obj	ah ) ?DBbf44.0 +f1 ) .0 ) h:jn	bf ?Eh수.0 iM8 j:n7	Vbfhi ?!j.0 \Q8d0h :jv_num	a\B8i0
+
+2-jv_str_unesc'b"a c:jw	b ?Ec수.0 d:jv_str_raw	ac ?!d.0 e\B8a0 f\!+e+d16c g:j1	bf ?Eg수.0 d
+
+# Buffered Output & Compact / Pretty / Raw / Sorted-Keys JSON Printer
+1-jv_flush"a b\B8a64 ?!b.:fl c\B8a56 d\!cb e:wr	d ?Deb.1 \Q8a64	0 :fl
+2-jv_out_byte"a c\B8a64 ?Gc65536( d:jv_flush	a ?d.1 c0 ) d\B8a56 e\!d65536 Xecb \Q8a64+c1 0
+2-jv_out_bytes'b"a c\B8a64 ?>+cZb65536( d:jv_flush	a ?d.1 c0 ) ?>Zb65536( d:wr	b ?DdZb.1 .0 ) d\B8a56 e\!d65536 f0 W<fZb( Xe+cfBbf +f1 ) \Q8a64+cZb 0
+
+2-jv_out_jstr"a c\B8a0 d\!c\B8a16 e\B8d+b8 f\!+c+b16e g:jq	f ?Eg수.1 h:m0	+g1 ?!h.1 i\!hg j:j4	fi ?Ej수( Y:m1	h+g1 .1 ) k:jv_out_bytes	aVi0j Y:m1	h+g1 k
+2-jv_out_rstr"a c\B8a0 d\!c\B8a16 e\B8d+b8 :jv_out_bytes	aVd+b16+b+16e
+2-jv_out_indent"a c\B8a48 ?&c256( d0 W<db( Y:jv_out_byte	a9 +d1 ) .0 ) d&Tc16	255 e*bd f0 W<fe( Y:jv_out_byte	a32 +f1 ) 0
+
+3-jv_out_val"a d:jv_tag	ab ?!d.:jv_out_bytes	a\b"null" ?Ed1.:jv_out_bytes	a\b"false" ?Ed2.:jv_out_bytes	a\b"true" ?Ed3( e:jv_num_bits	ab f&e9223372036854775807 ?!f.:jv_out_bytes	a\b"0" ?>f9218868437227405312.:jv_out_bytes	a\b"null" ?Ef9218868437227405312( ?Te63.:jv_out_bytes	a\b"-1.7976931348623157e+308" .:jv_out_bytes	a\b"1.7976931348623157e+308" ) gM64 h:nf	ge ?!h.:jv_out_bytes	a\b"0" .:jv_out_bytes	aVg0h ) ?Ed4.:jv_out_jstr	ab e&\B8a48	1 ?Ed5( f:jv_alen	ab ?!f.:jv_out_bytes	a\b"[]" Y:jv_out_byte	a91 ?!e Y:jv_out_byte	a10 g0 W<gf( ?g( Y:jv_out_byte	a44 ?!e Y:jv_out_byte	a10 ) ?!e Y:jv_out_indent	a+c1 h:jv_aget	abg Y:jv_out_val	ah+c1 +g1 ) ?!e( Y:jv_out_byte	a10 Y:jv_out_indent	ac ) .:jv_out_byte	a93 ) ?&\B8a48	8 b:jv_sort_obj	ab f:jv_olen	ab ?!f.:jv_out_bytes	a\b"{}" Y:jv_out_byte	a123 ?!e Y:jv_out_byte	a10 g0 W<gf( ?g( Y:jv_out_byte	a44 ?!e Y:jv_out_byte	a10 ) ?!e Y:jv_out_indent	a+c1 h:jv_okey	abg i:jv_oval	abg Y:jv_out_jstr	ah Y:jv_out_byte	a58 ?!e Y:jv_out_byte	a32 Y:jv_out_val	ai+c1 +g1 ) ?!e( Y:jv_out_byte	a10 Y:jv_out_indent	ac ) :jv_out_byte	a125
+
+2-jv_emit_top"a \Q8a88b \Q8a96+\B8a96	1 c\B8a48 d:jv_tag	ab ?A&c2Ed4 Y:jv_out_rstr	ab ?!A&c2Ed4 Y:jv_out_val	ab0 ?!&c4 Y:jv_out_byte	a10 0
