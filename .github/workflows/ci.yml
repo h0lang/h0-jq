@@ -13,10 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - name: Checkout H0 self-hosted compiler
         uses: actions/checkout@v4
         with:
           repository: h0lang/h0
+          ref: 40773e91093de4433e61536b7ca5fa45a6f19289
+          persist-credentials: false
           path: _h0
       - name: Build static Linux x64 PIE binary (zero external deps)
         run: |
@@ -43,10 +48,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - name: Checkout H0 self-hosted compiler
         uses: actions/checkout@v4
         with:
           repository: h0lang/h0
+          ref: 40773e91093de4433e61536b7ca5fa45a6f19289
+          persist-credentials: false
           path: _h0
       - name: Build standalone Windows PE64 binary
         shell: cmd
