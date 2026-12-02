@@ -23,7 +23,7 @@
 4-jq_run_fast'b"a e\B8a48 fM24 g0 ?d( h:jv_list_get	ac0 i\B8a0 j\!i\B8a16 k\B8j+h8 l\!+i+h16k ?O!ZlAEZl1EBl0	45( g:jq_read_stdin	f ) ?!O!ZlAEZl1EBl0	45( g:jq_read_file	lf ) ) ?!d( g:jq_read_stdin	f ) ?!g.:jq_err	\b"cannot read input\n" m\B8f0 n\B8f8 o\B8f16 p\!m+n1 q:jq_run_swar	pbn!!&e2!!&e512 Y:m1	mo q
 
 # Tier-2 Full jq Engine driver
-4-jq_run_full'b"a e:jv_list_len	ad eTe1 f0 W<fe( g:jv_list_get	adSf1 h:jv_list_get	ad+Sf1	1 Y:je_env_push	a1gh0 +f1 ) i:jp_parse	ab ?!i( Y:ew	\b"h0-jq: compile error: invalid filter\n" .3 ) j\B8a48 ?&j32( k:jv_list_new	a8 l:je_eval	ai8k ?l( Y:jq_print_err	a .5 ) Y:jq_emit_list	ak Y:jv_flush	a .:jq_exit_code	a ) k:jv_list_len	ac ?&j64( l:jv_list_new	a16 m:jq_collect_all	ackl ?m.2 n:jv_list_to_arr	al o0 ?&j128( o:jq_slurp_raw	ackn ) ?!&j128( on ) p:jv_list_new	a8 q:je_eval	aiop ?q( Y:jq_print_err	a .5 ) Y:jq_emit_list	ap Y:jv_flush	a .:jq_exit_code	a ) ?!k( l:jq_process_stdin	ai ?l.l Y:jv_flush	a .:jq_exit_code	a ) m0 W<mk( n:jv_list_get	acm o\B8a0 p\!o\B8a16 q\B8p+n8 r\!+o+n16q s0 ?O!ZrAEZr1EBr0	45( s:jq_process_stdin	ai ) ?!O!ZrAEZr1EBr0	45( s:jq_process_file	ari ) ?s.s +m1 ) Y:jv_flush	a :jq_exit_code	a
+4-jq_run_full'b"a e:jv_list_len	ad eTe1 f0 W<fe( g:jv_list_get	adSf1 h:jv_list_get	ad+Sf1	1 Y:je_env_push	a1gh0 +f1 ) i:jp_parse	ab ?!i( Y:ew	\b"h0-jq: compile error: invalid filter\n" .3 ) j\B8a48 ?&j32( k:jv_list_new	a8 l:je_eval	ai8k ?l( Y:jq_print_err	a .5 ) Y:jq_emit_list	ak Y:jv_flush	a .:jq_exit_code	a ) k:jv_list_len	ac ?&j64( l0 ?&j128( l:jq_slurp_raw	ac ?!l.:jq_err	\b"cannot read raw input\n" ) ?!&j128( m:jv_list_new	a16 n:jq_collect_all	ackm ?n.2 l:jv_list_to_arr	am ) m:jv_list_new	a8 n:je_eval	ailm ?n( Y:jq_print_err	a .5 ) Y:jq_emit_list	am Y:jv_flush	a .:jq_exit_code	a ) ?!k( l:jq_process_stdin	ai ?l.l Y:jv_flush	a .:jq_exit_code	a ) m0 W<mk( n:jv_list_get	acm o\B8a0 p\!o\B8a16 q\B8p+n8 r\!+o+n16q s0 ?O!ZrAEZr1EBr0	45( s:jq_process_stdin	ai ) ?!O!ZrAEZr1EBr0	45( s:jq_process_file	ari ) ?s.s +m1 ) Y:jv_flush	a :jq_exit_code	a
 
 # Emit all Values in list b
 2-jq_emit_list"a c:jv_list_len	ab d0 W<dc( e:jv_list_get	abd Y:jv_emit_top	ae +d1 ) 0
@@ -47,7 +47,7 @@
 3-jq_collect_buf'b"a d\B8a48 ?&d128.0 eM8 f0 W1( g:jq_ws	bf ?GgZb.0 h:jv_parse_doc	abge ?!h( Y:jq_err	\b"parse error: invalid JSON\n" .1 ) Y:jv_list_push	ach f\B8e0 ) 0
 
 # Slurp raw input (-Rs): concatenate all input files/stdin into a single string Value
-4-jq_slurp_raw"a e:jv_str	a\b"" f:jv_list_len	ab ?!f( gM24 h:jq_read_stdin	g ?!h.e i\B8g0 j\B8g8 k\B8g16 l\!ij m:jv_str	al Y:m1	ik .m ) g0 W<gf( h:jv_list_get	abg i\B8a0 j\!i\B8a16 k\B8j+h8 l\!+i+h16k mM24 n0 ?O!ZlAEZl1EBl0	45 n:jq_read_stdin	m ?!O!ZlAEZl1EBl0	45 n:jq_read_file	lm ?n( o\B8m0 p\B8m8 q\B8m16 r\!op s:jv_str	ar Y:m1	oq e:je_str_cat	aes ) +g1 ) e
+2-jq_slurp_raw"a c:jv_list_len	ab ?!c( dM24 e:jq_read_stdin	d ?!e.0 f\B8d0 g\B8d8 h\B8d16 i\!fg j:jv_str	ai Y:m1	fh .j ) d:jv_str	a\b"" ?!d.0 e0 W<ec( f:jv_list_get	abe g\B8a0 h\!g\B8a16 i\B8h+f8 j\!+g+f16i kM24 l0 ?O!ZjAEZj1EBj0	45 l:jq_read_stdin	k ?!O!ZjAEZj1EBj0	45 l:jq_read_file	jk ?!l.0 m\B8k0 n\B8k8 o\B8k16 p\!mn q:jv_str	ap Y:m1	mo ?!q.0 d:je_str_cat	adq ?!d.0 +e1 ) d
 
 # ==============================================================================
 # Low-level I/O + Tier-1 Zero-DOM 64-bit SWAR Engine (Preserved 100%)
