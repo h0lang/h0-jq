@@ -45,17 +45,27 @@
 
 ## Build from Source (Zero External Dependencies)
 
-```sh
+Clone both repositories, then use the build block for your operating system.
+
+```console
 git clone https://github.com/h0lang/h0.git
 git clone https://github.com/h0lang/h0-jq.git
 cd h0-jq
+```
 
-# Linux x64 (340 KB static PIE ELF64)
+### Linux x64
+
+```sh
 ../h0/h0 build "$PWD/src/h0-jq.h0" \
   --with "$PWD/src/jq-val.h0" --with "$PWD/src/jq-parse.h0" --with "$PWD/src/jq-eval.h0" \
   --with "$PWD/src/jq-builtins.h0" --with "$PWD/src/jq-regex.h0" -o h0-jq
+```
 
-# Windows x64 (337 KB hardened PE64)
+### Windows x64
+
+Run this block in Command Prompt (`cmd.exe`).
+
+```cmd
 ..\h0\h0.cmd build "%CD%\src\h0-jq.h0" ^
   --with "%CD%\src\jq-val.h0" --with "%CD%\src\jq-parse.h0" --with "%CD%\src\jq-eval.h0" ^
   --with "%CD%\src\jq-builtins.h0" --with "%CD%\src\jq-regex.h0" -o h0-jq.exe
