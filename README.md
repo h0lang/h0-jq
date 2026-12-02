@@ -9,12 +9,12 @@ A standalone JSON processor written in [H0](https://github.com/h0lang/h0).
 
 ## Run a released binary
 
-Download the v0.2.0 executable for your system. Run the executable directly after downloading it. This example reads a CI job summary from stdin and prints the names of failed jobs.
+Download the latest executable for your system. Run the executable directly after downloading it. This example reads a CI job summary from stdin and prints the names of failed jobs.
 
 ### Linux x64
 
 ```sh
-curl -fL https://github.com/h0lang/h0-jq/releases/download/v0.2.0/h0-jq-linux-x64 -o h0-jq-linux-x64
+curl -fL https://github.com/h0lang/h0-jq/releases/latest/download/h0-jq-linux-x64 -o h0-jq-linux-x64
 chmod +x h0-jq-linux-x64
 printf '%s\n' '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_code":1}]}' |
   ./h0-jq-linux-x64 -r '.jobs[] | select(.exit_code != 0) | .name'
@@ -23,12 +23,12 @@ printf '%s\n' '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_cod
 ### Windows x64 (PowerShell)
 
 ```powershell
-curl.exe -fL https://github.com/h0lang/h0-jq/releases/download/v0.2.0/h0-jq-windows-x64.exe -o h0-jq-windows-x64.exe
+curl.exe -fL https://github.com/h0lang/h0-jq/releases/latest/download/h0-jq-windows-x64.exe -o h0-jq-windows-x64.exe
 '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_code":1}]}' |
     .\h0-jq-windows-x64.exe -r '.jobs[] | select(.exit_code != 0) | .name'
 ```
 
-Both commands print `tests`. The [v0.2.0 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.0) includes a `SHA256SUMS.txt` file for verifying both downloads.
+Both commands print `tests`. The [latest release](https://github.com/h0lang/h0-jq/releases/latest) includes a `SHA256SUMS.txt` file for verifying both downloads.
 
 ## Engine and benchmarks
 

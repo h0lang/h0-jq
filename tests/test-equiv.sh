@@ -131,6 +131,25 @@ if [ "$(printf '{"a":{"b":42}}' | "$H0_JQ" -c '.a.b')" != "42" ]; then
 fi
 echo "  [PASS] stdin pipe"
 
+# Raw slurp reads stdin once, including when it appears between file inputs.
+raw_stdin=$(cat "$tmp/lines.txt" | "$H0_JQ" -Rsc '.')
+expected_stdin=$(cat "$tmp/lines.txt" | "$JQ_BIN" -Rsc '.')
+if [ "$raw_stdin" != "$expected_stdin" ]; then
+  echo "FAIL [raw slurp from stdin]" >&2; exit 1
+fi
+echo "  [PASS] raw slurp from stdin"
+
+printf 'before\n' > "$tmp/before.txt"
+printf 'after' > "$tmp/after.txt"
+raw_mixed=$(cat "$tmp/lines.txt" | "$H0_JQ" -Rsc '.' "$tmp/before.txt" - "$tmp/after.txt")
+expected_mixed=$(cat "$tmp/lines.txt" | "$JQ_BIN" -Rsc '.' "$tmp/before.txt" - "$tmp/after.txt")
+if [ "$raw_mixed" != "$expected_mixed" ]; then
+  echo "FAIL [raw slurp from files and stdin]" >&2; exit 1
+fi
+echo "  [PASS] raw slurp from files and stdin"
+
+check_eq "raw slurp empty stdin" -Rsc '.' </dev/null
+
 # Validate valid & invalid JSON
 "$H0_JQ" --validate "$tmp/sample.json"
 echo "  [PASS] --validate valid"
@@ -141,4 +160,4 @@ if "$H0_JQ" --validate "$tmp/bad.json" 2>/dev/null; then
 fi
 echo "  [PASS] --validate rejects invalid JSON"
 
-echo "ALL 73 h0-jq EQUIVALENCE TESTS PASSED!"
+echo "All h0-jq equivalence tests passed."
