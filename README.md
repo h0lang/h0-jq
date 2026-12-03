@@ -40,7 +40,19 @@ brew install h0lang/h0/h0-jq
 
 The tap is Linux x86_64-only and was verified in the official Homebrew Linux container. Homebrew and its runtime are separate requirements.
 
-The v0.2.3 package currently prints `h0-jq 0.2.2` from `--version`. Use the [release tag](https://github.com/h0lang/h0-jq/releases/tag/v0.2.3) and its `SHA256SUMS.txt` to identify the package.
+The current tap packages [v0.2.4](https://github.com/h0lang/h0-jq/releases/tag/v0.2.4), and `h0-jq --version` prints `h0-jq 0.2.4`.
+
+### Install with ubi
+
+If [ubi](https://github.com/houseabsolute/ubi) is already installed, it can select and install the v0.2.4 release binary on Linux x64 or Windows x64:
+
+```sh
+ubi --project h0lang/h0-jq --tag v0.2.4 --in ./bin
+```
+
+Run `./bin/h0-jq --version` on Linux or `.\bin\h0-jq.exe --version` in PowerShell. Both print `h0-jq 0.2.4`. The installed executable can process JSON without ubi, the H0 compiler, Python or Node on PATH. Ubi is an installation-time requirement. These instructions were checked with ubi v0.13.0 on Windows x64 and Alpine Linux x64 under WSL; other platforms were not tested.
+
+For an independent checksum check, compare the installed executable with the corresponding platform entry in the release's `SHA256SUMS.txt`. Ubi renames the downloaded asset to `h0-jq` or `h0-jq.exe`.
 
 ## Engine and benchmarks
 
