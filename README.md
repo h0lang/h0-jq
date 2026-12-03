@@ -30,6 +30,18 @@ curl.exe -fL https://github.com/h0lang/h0-jq/releases/latest/download/h0-jq-wind
 
 Both commands print `tests`. The [latest release](https://github.com/h0lang/h0-jq/releases/latest) includes a `SHA256SUMS.txt` file for verifying both downloads.
 
+### Homebrew on Linux x86_64
+
+Install from the [Project H0 tap](https://github.com/h0lang/homebrew-h0):
+
+```sh
+brew install h0lang/h0/h0-jq
+```
+
+The tap is Linux x86_64-only and was verified in the official Homebrew Linux container. Homebrew and its runtime are separate requirements.
+
+The v0.2.3 package currently prints `h0-jq 0.2.2` from `--version`. Use the [release tag](https://github.com/h0lang/h0-jq/releases/tag/v0.2.3) and its `SHA256SUMS.txt` to identify the package.
+
 ## Engine and benchmarks
 
 `h0-jq v0.2.0` combines a **two-tier hybrid architecture** in a single **340 KB static Linux PIE** (or **337 KB hardened Windows PE64**) executable with zero external dependencies:
