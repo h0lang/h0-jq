@@ -54,6 +54,20 @@ Run `./bin/h0-jq --version` on Linux or `.\bin\h0-jq.exe --version` in PowerShel
 
 For an independent checksum check, compare the installed executable with the corresponding platform entry in the release's `SHA256SUMS.txt`. Ubi renames the downloaded asset to `h0-jq` or `h0-jq.exe`.
 
+## Compatibility scope
+
+The feature list and equivalence tests cover specific supported cases; they do not establish complete compatibility with jq. Test your own filters, input sizes and error handling before replacing jq in an existing workflow.
+
+The v0.2.4 Linux x64 and Windows x64 releases were checked against jq 1.7.1 for 21 output and exit-status cases, including `-e` with false, null, empty output, multiple results and NDJSON. Those cases matched. Malformed JSON has different error behavior:
+
+| Input to the `.` filter | h0-jq v0.2.4 | jq 1.7.1 |
+| :--- | :--- | :--- |
+| `{` | No stdout; exit 2 | No stdout; exit 5 |
+| `true` followed by a newline and `{` | No stdout; exit 2 | Prints `true` before the parse error; exit 5 |
+| `[]garbage` | No stdout; exit 2 | Prints `[]` before the parse error; exit 5 |
+
+These malformed-input results also hold with `-e`. Error messages differ. An absent input file returns exit 2 in both tools. Check for a nonzero exit before consuming output, and account for these differences if a script relies on exact jq error codes or partial output. This comparison does not cover every filter or error case.
+
 ## Engine and benchmarks
 
 `h0-jq v0.2.0` combines a **two-tier hybrid architecture** in a single **340 KB static Linux PIE** (or **337 KB hardened Windows PE64**) executable with zero external dependencies:
