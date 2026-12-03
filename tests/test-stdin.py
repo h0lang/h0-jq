@@ -34,3 +34,6 @@ finally:
         process.wait(timeout=5)
 
 print('Passed stdin boundary, Unicode JSON and delayed short-read regressions.')
+
+# Keep key semantics in both required native jobs and the Linux merge snapshot.
+subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("test-keys.py")), binary], check=True)
