@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.5
+
+- Simple object paths now use the last matching decoded key, including escaped spellings of duplicate keys.
+- Escaped key comparisons require an exact decoded length and support lookup keys longer than 512 bytes.
+- Route `length` through the full engine for unique object-key counts and number, string, array and null semantics.
+- Add cross-platform stdin/file regressions for object paths, duplicate keys and length.
+
 ## 0.2.2
 
 - Preserve stdin across the 64 KiB buffer boundary and repeated buffer growth. Keep the populated prefix and continue after short reads until EOF. This fixes failed or truncated piped input in raw and JSON modes. See [PR #7](https://github.com/h0lang/h0-jq/pull/7).
