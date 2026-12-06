@@ -32,6 +32,11 @@ cases=[
  ('Unicode prefix distinct',r'{"\u0061\ud55c":7}', '.a', None),
  ('long escaped key', '{"\\u0061'+'a'*600+'":7}', '.'+'a'*601, 7),
  ('long escaped prefix distinct', '{"\\u0061'+'a'*601+'":7}', '.'+'a'*601, None),
+ ('long Unicode length',json.dumps('한🔧'*11000,ensure_ascii=False), 'length', 22000),
+ ('computed positive integer','1000000', '. + 0', 1000000),
+ ('computed negative integer','-1000000', '. + 0', -1000000),
+ ('computed fractional control','1.25', '. + 0', 1.25),
+ ('safe integer boundary','9007199254740991', '. + 0', 9007199254740991),
  ('empty object path','{}', '.a', None),
  ('unique ordinary nested path','{"a":{"b":5},"c":2}', '.a.b', 5),
 ]

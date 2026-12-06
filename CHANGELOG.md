@@ -5,6 +5,7 @@
 - Simple object paths now use the last matching decoded key, including escaped spellings of duplicate keys.
 - Escaped key comparisons require an exact decoded length and support lookup keys longer than 512 bytes.
 - Route `length` through the full engine for unique object-key counts and number, string, array and null semantics.
+- Print exactly represented integers below 2^53 in decimal, retaining full-engine length output such as `22000`.
 - Add cross-platform stdin/file regressions for object paths, duplicate keys and length.
 
 ## 0.2.2
