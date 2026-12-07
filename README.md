@@ -42,6 +42,18 @@ The tap is Linux x86_64-only and was verified in the official Homebrew Linux con
 
 The current tap packages [v0.2.5](https://github.com/h0lang/h0-jq/releases/tag/v0.2.5), and `h0-jq --version` prints `h0-jq 0.2.5`. The [installation, audit and formula-test CI](https://github.com/h0lang/homebrew-h0/actions/runs/47630988815) checks the installed command, including object-key and length regressions.
 
+### Install with the official aqua registry
+
+The [aqua registry maintainer accepted h0-jq](https://github.com/aquaproj/aqua-registry/pull/65555). With [aqua](https://aquaproj.github.io/) already installed, save `aqua.yaml` and `aqua-checksums.json` from the [pinned installation replay](https://gist.github.com/h0lang/f2ac808553257bc27eb480a0ca8ef973) together in a directory. Run these commands in that directory:
+
+```console
+aqua install --all
+aqua exec -- h0-jq --version
+aqua exec -- h0-jq -nc --argjson x 42 '$x'
+```
+
+These print `h0-jq 0.2.5` and `42`. The supplied configuration pins the accepted official registry commit and v0.2.5, and requires the supplied checksum lock. A fresh Windows x64 installation with aqua 2.66.1 matched the release SHA-256 and passed 26 JSON option binding tests. This replay does not add a Linux execution result. Aqua is an installation and command-launch requirement; the installed h0-jq executable runs independently.
+
 ### Install with ubi
 
 If [ubi](https://github.com/houseabsolute/ubi) is already installed, this previously verified recipe pins the v0.2.4 release binary on Linux x64 or Windows x64:
