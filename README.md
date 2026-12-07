@@ -9,12 +9,12 @@ A standalone JSON processor written in [H0](https://github.com/h0lang/h0).
 
 ## Run a released binary
 
-Download the latest executable for your system. Run the executable directly after downloading it. This example reads a CI job summary from stdin and prints the names of failed jobs.
+Download the [v0.2.5 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.5) executable for your system. Run the executable directly after downloading it. This example reads a CI job summary from stdin and prints the names of failed jobs.
 
 ### Linux x64
 
 ```sh
-curl -fL https://github.com/h0lang/h0-jq/releases/latest/download/h0-jq-linux-x64 -o h0-jq-linux-x64
+curl -fL https://github.com/h0lang/h0-jq/releases/download/v0.2.5/h0-jq-linux-x64 -o h0-jq-linux-x64
 chmod +x h0-jq-linux-x64
 printf '%s\n' '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_code":1}]}' |
   ./h0-jq-linux-x64 -r '.jobs[] | select(.exit_code != 0) | .name'
@@ -23,12 +23,12 @@ printf '%s\n' '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_cod
 ### Windows x64 (PowerShell)
 
 ```powershell
-curl.exe -fL https://github.com/h0lang/h0-jq/releases/latest/download/h0-jq-windows-x64.exe -o h0-jq-windows-x64.exe
+curl.exe -fL https://github.com/h0lang/h0-jq/releases/download/v0.2.5/h0-jq-windows-x64.exe -o h0-jq-windows-x64.exe
 '{"jobs":[{"name":"build","exit_code":0},{"name":"tests","exit_code":1}]}' |
     .\h0-jq-windows-x64.exe -r '.jobs[] | select(.exit_code != 0) | .name'
 ```
 
-Both commands print `tests`. The [latest release](https://github.com/h0lang/h0-jq/releases/latest) includes a `SHA256SUMS.txt` file for verifying both downloads.
+Both commands print `tests`. The [v0.2.5 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.5) includes a `SHA256SUMS.txt` file for verifying both downloads.
 
 ### Homebrew on Linux x86_64
 
@@ -40,11 +40,11 @@ brew install h0lang/h0/h0-jq
 
 The tap is Linux x86_64-only and was verified in the official Homebrew Linux container. Homebrew and its runtime are separate requirements.
 
-The current tap packages [v0.2.4](https://github.com/h0lang/h0-jq/releases/tag/v0.2.4), and `h0-jq --version` prints `h0-jq 0.2.4`.
+The current tap packages [v0.2.5](https://github.com/h0lang/h0-jq/releases/tag/v0.2.5), and `h0-jq --version` prints `h0-jq 0.2.5`. The [installation, audit and formula-test CI](https://github.com/h0lang/homebrew-h0/actions/runs/47630988815) checks the installed command, including object-key and length regressions.
 
 ### Install with ubi
 
-If [ubi](https://github.com/houseabsolute/ubi) is already installed, it can select and install the v0.2.4 release binary on Linux x64 or Windows x64:
+If [ubi](https://github.com/houseabsolute/ubi) is already installed, this previously verified recipe pins the v0.2.4 release binary on Linux x64 or Windows x64:
 
 ```sh
 ubi --project h0lang/h0-jq --tag v0.2.4 --in ./bin
@@ -68,16 +68,20 @@ The v0.2.4 Linux x64 and Windows x64 releases were checked against jq 1.7.1 for 
 
 These malformed-input results also hold with `-e`. Error messages differ. An absent input file returns exit 2 in both tools. Check for a nonzero exit before consuming output, and account for these differences if a script relies on exact jq error codes or partial output. This comparison does not cover every filter or error case.
 
-## Engine and benchmarks
+For a small end-to-end workflow, the [doit recipe](https://gist.github.com/h0lang/66f2b972c2106cfc78169cbeaa6eb410) records six incremental, failure and recovery phases with v0.2.5 on Windows x64. Its dependent task compares the report with a Python JSON oracle; Python and doit are separate workflow requirements.
+
+## Historical engine and benchmark measurements
+
+The following measurements describe v0.2.0 and the stated workloads. They are not a new v0.2.5 benchmark or a general speed guarantee. The feature inventory below does not establish full jq compatibility.
 
 `h0-jq v0.2.0` combines a **two-tier hybrid architecture** in a single **340 KB static Linux PIE** (or **337 KB hardened Windows PE64**) executable with zero external dependencies:
 
 1. **Tier-1 Zero-DOM 64-bit SWAR Fast Path:** In-place 64-bit SWAR scanner for `--validate`, `-c .`, and simple read-only path queries — up to **6.0× faster than `jq 1.7.1`** at **6.89 MB peak RSS** on a 6.81 MiB JSON file.
-2. **Tier-2 Full `jq` Language Engine:** Demand-paged 64 MiB value arena, full recursive-descent `jq` AST parser, multi-output streaming evaluator, lexical closures & recursive `def`, path/update engine, 75+ standard builtins, 9 formatters (`@text`..`@base64d`), and a pure-H0 regex engine (no Oniguruma!) — verified against **`jq 1.7.1` across 73 byte-for-byte equivalence tests**.
+2. **Tier-2 General Filter Engine:** Demand-paged 64 MiB value arena, recursive-descent filter parser, multi-output streaming evaluator, lexical closures & recursive `def`, path/update engine, 75+ standard builtins, 9 formatters (`@text`..`@base64d`), and a pure-H0 regex engine (no Oniguruma!) — verified against **`jq 1.7.1` across 73 byte-for-byte equivalence tests**.
 
 ---
 
-## Full `jq` Language Coverage (`v0.2.0`)
+## Supported feature inventory (`v0.2.0`)
 
 | Category | Supported Features |
 | :--- | :--- |
@@ -97,7 +101,7 @@ These malformed-input results also hold with `-e`. Error messages differ. An abs
 
 - `src/h0-jq.h0` — CLI parser, Tier-1 zero-DOM 64-bit SWAR fast path, Tier-2 driver
 - `src/jq-val.h0` — Demand-paged 64 MiB value arena, RFC-8259 multi-doc JSON parser, total ordering, compact/pretty/sorted printer
-- `src/jq-parse.h0` — Full `jq` lexer & recursive-descent AST parser
+- `src/jq-parse.h0` — Filter lexer & recursive-descent AST parser
 - `src/jq-eval.h0` — Streaming multi-output evaluator, lexical frames, closures, path/update engine
 - `src/jq-builtins.h0` — 75+ standard builtins, hardware SSE2 math, 9 `@format` encoders
 - `src/jq-regex.h0` — Pure-H0 backtracking regex engine (zero Oniguruma dependency)
